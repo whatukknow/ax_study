@@ -64,12 +64,15 @@ INFO:     Uvicorn running on http://127.0.0.1:8004 (Press CTRL+C to quit)
 ```
 hr_leave.txt: small(chunk_size=100) → 6개, large(chunk_size=400) → 2개
 ```
+![chunks preview](docs/images/preview.png)
+
 
 **증분 인덱싱 1차 호출** → 9건 적재
 ```json
 {"total_chunks":9,"indexed_chunks":9,"skipped_chunks":0,"indexed_ids":["hr_leave_0_7b5863b4","hr_leave_1_a0356968","hr_leave_2_cd1a86e3","ga_expense_0_68c472aa", "..."]}
 ```
-**2차 호출** → 전부 스킵
+**2차 호출** → 전부 스킵 (`skipped_chunks: 9`)
+![index 2차 호출](docs/images/index-2nd.png)
 ```json
 {"total_chunks":9,"indexed_chunks":0,"skipped_chunks":9,"indexed_ids":[]}
 ```
@@ -95,7 +98,10 @@ hr_leave.txt: small(chunk_size=100) → 6개, large(chunk_size=400) → 2개
 {"total":1000,"inserted":1000,"skipped":0,"batches":10}
 {"total":1000,"inserted":0,"skipped":1000,"batches":0}
 ```
+![catalog sync 2차](docs/images/sync-2nd.png)
+
 **모델코드 검색** (`query="16ZD90SP-KR2267"`) → 1위 `16ZD90SP-KR2267` (rrf 0.0325), 2위 `16ZD90SP-KR9227` (0.0283)
+![hybrid 검색](docs/images/hybrid.png)
 
 **개인화 추천** (검색어: "가벼운 노트북", "RTX 4060 노트북", 클릭 P0427, 예산 250만원)
 ```
@@ -104,6 +110,7 @@ semantic_query: 250만원 이하에서 가볍게 휴대할 수 있고 RTX 4060�
 1위 삼성전자 노트북 16ZD90SP-KR5592 | CPU 인텔 코어 울트라5 / GPU RTX 4060 / RAM 32GB / 저장공간 1TB
    사유: 'RTX 4060 노트북' 검색에 정확히 맞고, 클릭한 LG 모델과 같은 16ZD90SP 계열이며 예산 250만원 이내 ...
 ```
+![personalized](docs/images/personalized.png)
 
 ## 4. RAGAS 평가
 - `GET /v1/evaluations/dataset`, `POST /v1/evaluations/run`, `POST /v1/evaluations/regression`
