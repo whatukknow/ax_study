@@ -131,7 +131,12 @@ semantic_query: 250만원 이하에서 가볍게 휴대할 수 있고 RTX 4060�
 - [multi_hop] 14Z90S-KR1517와 15S-FQ5-KR6079 중 더 저렴한 모델은 무엇이고 가격은 얼마인가요?
 ```
 
+**Golden QA 조회 이미지**
+![dataset](docs/images/dataset.png)
+
 **vector_only 실행 (limit=3) — RETRIEVAL_FAILURE 진단** (`docs/run_vector_only_summary.json`)
+![run vector_only](docs/images/run-vector-only.png)
+
 ```json
 {
   "mode": "vector_only",
@@ -140,14 +145,14 @@ semantic_query: 250만원 이하에서 가볍게 휴대할 수 있고 RTX 4060�
     "context_precision": 0.3333,
     "context_recall": 0.0,
     "faithfulness": 1.0,
-    "answer_relevancy": 0.0
+    "answer_relevancy": 0.2921
   },
   "overall_diagnosis": {
     "failure_type": "RETRIEVAL_FAILURE",
     "reasons": [
       "context_recall 0.00 < 0.6: 정답 근거가 1차 검색에서 누락됨",
       "context_precision 0.33 < 0.6: 관련 문서가 하위 순위로 밀림",
-      "answer_relevancy 0.00 < 0.7: 질문과 답변의 관련성 낮음"
+      "answer_relevancy 0.29 < 0.7: 질문과 답변의 관련성 낮음"
     ],
     "prescription": [
       "BM25 가중치를 높여 모델코드/키워드 매칭 강화",

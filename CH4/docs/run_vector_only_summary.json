@@ -5,14 +5,14 @@
     "context_precision": 0.3333,
     "context_recall": 0.0,
     "faithfulness": 1.0,
-    "answer_relevancy": 0.0
+    "answer_relevancy": 0.2921
   },
   "overall_diagnosis": {
     "failure_type": "RETRIEVAL_FAILURE",
     "reasons": [
       "context_recall 0.00 < 0.6: 정답 근거가 1차 검색에서 누락됨",
       "context_precision 0.33 < 0.6: 관련 문서가 하위 순위로 밀림",
-      "answer_relevancy 0.00 < 0.7: 질문과 답변의 관련성 낮음"
+      "answer_relevancy 0.29 < 0.7: 질문과 답변의 관련성 낮음"
     ],
     "prescription": [
       "BM25 가중치를 높여 모델코드/키워드 매칭 강화",
