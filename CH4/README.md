@@ -78,6 +78,8 @@ hr_leave.txt: small(chunk_size=100) → 6개, large(chunk_size=400) → 2개
 {"answer":"1년간 80% 이상 출근한 직원은 연차휴가 15일을 받으며, 3년 이상 근속하면 2년마다 1일씩 가산되어 최대 25일까지 받을 수 있습니다.[1]",
  "sources":[{"number":1,"doc_id":"hr_leave","title":"연차휴가 규정","department":"인사팀","chunk_index":0,"source":"hr_leave.txt"}]}
 ```
+![ask 실행 결과](docs/images/ask.png)
+
 **근거 없는 질문** (`"회사 주차장 위치는 어디인가요?"`) → 추측 없이 고별 문구 + `sources: []`
 ```json
 {"answer":"죄송합니다. 제공된 사내 규정에서 해당 질문에 대한 근거를 찾을 수 없습니다. 담당 부서에 문의해 주세요.","sources":[]}
