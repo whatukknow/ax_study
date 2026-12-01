@@ -88,15 +88,15 @@ def index_documents(chunk_size: int, overlap: int) -> IndexResponse:
     ids: list[str] = []
     total = 0
     existing = _fetch_existing_hashes(settings.policy_collection)
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
     for filename, m in meta_map.items():
         text = _read_policy(filename)
         for i, chunk in enumerate(splitter.split_text(text)):
             total += 1
             h = _sha256(chunk)
-            if h in existing or h in seen:
+            if h in existing or (m["doc_id"], h) in seen:
                 continue
-            seen.add(h)
+            seen.add((m["doc_id"], h))
             md = PolicyMetadata(
                 doc_id=m["doc_id"], title=m["title"], department=m["department"],
                 chunk_index=i, content_hash=h, source=filename,
@@ -122,9 +122,11 @@ SYSTEM_PROMPT = (
 
 def ask(question: str, department: str | None, top_k: int, score_threshold: float) -> AskResponse:
     store = get_vector_store(settings.policy_collection)
-    flt = {"department": department} if department else None
-    results = store.similarity_search_with_relevance_scores(question, k=top_k, filter=flt)
-    hits = [d for d, score in results if score >= score_threshold]
+    search_kwargs: dict = {"k": top_k, "score_threshold": score_threshold}
+    if department:
+        search_kwargs["filter"] = {"department": department}  # JSONB Pre-filtering
+    retriever = store.as_retriever(search_type="similarity_score_threshold", search_kwargs=search_kwargs)
+    hits = retriever.invoke(question)
     if not hits:
         return AskResponse(answer=NO_ANSWER, sources=[])
 

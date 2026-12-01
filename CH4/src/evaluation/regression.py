@@ -36,7 +36,8 @@ def compare(baseline: dict, improved: dict) -> tuple[dict, float, bool]:
     valid = [d for d in delta.values() if d is not None]
     mean_delta = round(sum(valid) / len(valid), 4) if valid else 0.0
     # 통과 기준: 평균 개선폭 > 0 이고, 어떤 지표도 허용 오차(0.1)를 넘어 하락하지 않을 것
-    passed = bool(valid) and mean_delta > 0 and all(d >= -REGRESSION_TOLERANCE for d in valid)
+    # 결측(None) 지표가 하나라도 있으면 검증 불충분으로 간주해 통과시키지 않는다
+    passed = len(valid) == len(METRICS) and mean_delta > 0 and all(d >= -REGRESSION_TOLERANCE for d in valid)
     return delta, mean_delta, passed
 
 
