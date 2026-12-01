@@ -155,27 +155,30 @@ semantic_query: 250만원 이하에서 가볍게 휴대할 수 있고 RTX 4060�
 }
 ```
 **회귀 검증 (Golden QA 10건) — regression_passed: true** (`docs/regression_summary.json`)
+![regression 실행 결과](docs/images/regression.png)
+> 위 이미지는 실제 API 응답 본문을 렌더링한 화면입니다(Swagger 화면 캡처 아님).
+
 ```json
 {
   "baseline_vector_only": {
-    "context_precision": 0.2667,
+    "context_precision": 0.3167,
     "context_recall": 0.3,
     "faithfulness": 1.0,
-    "answer_relevancy": 0.1682
+    "answer_relevancy": 0.1705
   },
   "improved_hybrid_rerank": {
     "context_precision": 0.7389,
     "context_recall": 0.6,
     "faithfulness": 1.0,
-    "answer_relevancy": 0.3902
+    "answer_relevancy": 0.4072
   },
   "improvement_delta": {
-    "context_precision": 0.4722,
+    "context_precision": 0.4222,
     "context_recall": 0.3,
     "faithfulness": 0.0,
-    "answer_relevancy": 0.222
+    "answer_relevancy": 0.2367
   },
-  "mean_delta": 0.2485,
+  "mean_delta": 0.2397,
   "regression_passed": true
 }
 ```
