@@ -1,0 +1,46 @@
+import asyncio
+
+from src.evaluation.collector import collect
+from src.evaluation.diagnosis import diagnose
+from src.evaluation.golden_qa import build_golden_qa
+from src.evaluation.ragas_runner import average, run_ragas
+from src.evaluation.schemas import METRICS, Mode, RegressionReport, RunResult, SampleResult
+
+
+def _evaluate_sync(mode: Mode, top_k: int, limit: int | None) -> RunResult:
+    qa_items = build_golden_qa()[:limit] if limit else build_golden_qa()
+    rows = collect(qa_items, mode, top_k)
+    per_sample = run_ragas(rows)
+    samples = [
+        SampleResult(id=r["qa"].id, query_type=r["qa"].query_type, question=r["qa"].question,
+                     answer=r["answer"], contexts=r["contexts"], scores=s, diagnosis=diagnose(s))
+        for r, s in zip(rows, per_sample)
+    ]
+    avg = average(per_sample)
+    return RunResult(mode=mode, sample_count=len(samples), average=avg,
+                     overall_diagnosis=diagnose(avg), samples=samples)
+
+
+async def evaluate_mode(mode: Mode, top_k: int, limit: int | None) -> RunResult:
+    return await asyncio.to_thread(_evaluate_sync, mode, top_k, limit)
+
+
+def compare(baseline: dict, improved: dict) -> tuple[dict, float, bool]:
+    delta: dict[str, float | None] = {}
+    for m in METRICS:
+        b, i = baseline.get(m), improved.get(m)
+        delta[m] = round(i - b, 4) if b is not None and i is not None else None
+    valid = [d for d in delta.values() if d is not None]
+    mean_delta = round(sum(valid) / len(valid), 4) if valid else 0.0
+    passed = bool(valid) and all(d >= 0 for d in valid) and mean_delta > 0
+    return delta, mean_delta, passed
+
+
+async def run_regression(top_k: int, limit: int | None) -> RegressionReport:
+    base, imp = await asyncio.gather(evaluate_mode("vector_only", top_k, limit),
+                                     evaluate_mode("hybrid_rerank", top_k, limit))
+    delta, mean_delta, passed = compare(base.average, imp.average)
+    return RegressionReport(
+        baseline_vector_only=base.average, improved_hybrid_rerank=imp.average,
+        improvement_delta=delta, mean_delta=mean_delta, regression_passed=passed,
+        baseline_diagnosis=base.overall_diagnosis, improved_diagnosis=imp.overall_diagnosis)

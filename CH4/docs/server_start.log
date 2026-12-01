@@ -1,0 +1,18 @@
+INFO:     Started server process [13004]
+INFO:     Waiting for application startup.
+2026-12-01 10:53:44,553 | INFO    | lifespan | === 서버 시작: lifespan 초기화 ===
+2026-12-01 10:53:44,553 | INFO    | src.bootstrap | 샘플 파일 준비 완료 (신규 생성: 없음)
+2026-12-01 10:53:51,150 | WARNING | src.bootstrap | PGVector 컬렉션 초기화 실패(company_policies): Failed to create vector extension: (psycopg.errors.ConnectionTimeout) connection timeout expired
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: 5432, hostaddr: '::1': connection timeout expired
+- host: 'localhost', port: 5432, hostaddr: '127.0.0.1': connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-01 10:53:57,156 | WARNING | src.bootstrap | PGVector 컬렉션 초기화 실패(korean_products): Failed to create vector extension: (psycopg.errors.ConnectionTimeout) connection timeout expired
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: 5432, hostaddr: '::1': connection timeout expired
+- host: 'localhost', port: 5432, hostaddr: '127.0.0.1': connection timeout expired
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-01 10:53:57,156 | INFO    | lifespan | === 초기화 완료: 요청 수신 준비 ===
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63181 - "POST /v1/chatbot/ask HTTP/1.1" 422 Unprocessable Entity

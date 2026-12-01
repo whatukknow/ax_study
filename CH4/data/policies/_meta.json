@@ -1,0 +1,17 @@
+{
+  "hr_leave.txt": {
+    "doc_id": "hr_leave",
+    "title": "연차휴가 규정",
+    "department": "인사팀"
+  },
+  "ga_expense.txt": {
+    "doc_id": "ga_expense",
+    "title": "경비 처리 규정",
+    "department": "총무팀"
+  },
+  "sec_policy.txt": {
+    "doc_id": "sec_policy",
+    "title": "정보보안 규정",
+    "department": "보안팀"
+  }
+}
