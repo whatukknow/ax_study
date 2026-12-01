@@ -25,8 +25,10 @@ def get_llm(temperature: float | None = None) -> BaseChatModel:
         kwargs: dict[str, Any] = dict(
             model=settings.llm_model,
             api_key=settings.openai_api_key or None,
-            reasoning_effort=settings.llm_reasoning_effort,
         )
+        # reasoning_effort는 추론 모델(gpt-5*, o*)에서만 지원
+        if settings.llm_model.startswith(("gpt-5", "o1", "o3", "o4")):
+            kwargs["reasoning_effort"] = settings.llm_reasoning_effort
         if temperature is not None:
             kwargs["temperature"] = temperature
         return ChatOpenAI(**kwargs)

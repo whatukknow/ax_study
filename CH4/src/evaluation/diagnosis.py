@@ -13,6 +13,12 @@ def _low(scores: dict, key: str) -> bool:
 
 def diagnose(scores: dict[str, float | None]) -> Diagnosis:
     reasons, rx = [], []
+    if all(scores.get(k) is None or math.isnan(scores[k]) for k in THRESHOLDS):
+        return Diagnosis(
+            failure_type="EVALUATION_ERROR",
+            reasons=["모든 지표가 결측(NaN): 평가 LLM 호출 실패 가능성"],
+            prescription=["서버 로그의 ragas.executor 오류 확인", "LLM/임베딩 접근 권한 및 모델 파라미터 점검"],
+        )
     low_recall = _low(scores, "context_recall")
     low_prec = _low(scores, "context_precision")
     low_faith = _low(scores, "faithfulness")

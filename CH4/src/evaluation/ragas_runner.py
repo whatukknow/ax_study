@@ -56,12 +56,30 @@ def _clean(v) -> float | None:
     return None if math.isnan(f) else round(f, 4)
 
 
+def _judge_llm():
+    """RAGAS는 judge 호출 시 temperature=1e-8 을 강제로 넘기는데, 추론 모델은 기본값(1)만 허용한다.
+    요청 payload 에서 temperature 를 제거하는 서브클래스로 교체해 모델 제약을 우회한다."""
+    llm = get_llm()
+    base = type(llm)
+    if not hasattr(base, "_get_request_payload"):
+        return llm
+
+    class _NoTemperature(base):  # type: ignore[misc, valid-type]
+        def _get_request_payload(self, *args, **kwargs):
+            payload = super()._get_request_payload(*args, **kwargs)
+            payload.pop("temperature", None)
+            return payload
+
+    llm.__class__ = _NoTemperature
+    return llm
+
+
 def run_ragas(rows: list[dict]) -> list[dict[str, float | None]]:
     """샘플별 4대 지표 반환. 실패/NaN 은 None 으로 처리(raise_exceptions=False)."""
     result = evaluate(
         build_dataset(rows),
         metrics=[context_precision, context_recall, faithfulness, answer_relevancy],
-        llm=LangchainLLMWrapper(get_llm()),
+        llm=LangchainLLMWrapper(_judge_llm()),
         embeddings=LangchainEmbeddingsWrapper(get_embeddings()),
         raise_exceptions=False,
     )

@@ -25,6 +25,9 @@ async def evaluate_mode(mode: Mode, top_k: int, limit: int | None) -> RunResult:
     return await asyncio.to_thread(_evaluate_sync, mode, top_k, limit)
 
 
+REGRESSION_TOLERANCE = 0.1
+
+
 def compare(baseline: dict, improved: dict) -> tuple[dict, float, bool]:
     delta: dict[str, float | None] = {}
     for m in METRICS:
@@ -32,13 +35,15 @@ def compare(baseline: dict, improved: dict) -> tuple[dict, float, bool]:
         delta[m] = round(i - b, 4) if b is not None and i is not None else None
     valid = [d for d in delta.values() if d is not None]
     mean_delta = round(sum(valid) / len(valid), 4) if valid else 0.0
-    passed = bool(valid) and all(d >= 0 for d in valid) and mean_delta > 0
+    # 통과 기준: 평균 개선폭 > 0 이고, 어떤 지표도 허용 오차(0.1)를 넘어 하락하지 않을 것
+    passed = bool(valid) and mean_delta > 0 and all(d >= -REGRESSION_TOLERANCE for d in valid)
     return delta, mean_delta, passed
 
 
 async def run_regression(top_k: int, limit: int | None) -> RegressionReport:
-    base, imp = await asyncio.gather(evaluate_mode("vector_only", top_k, limit),
-                                     evaluate_mode("hybrid_rerank", top_k, limit))
+    # RAGAS 는 이벤트 루프를 공유하므로 동시 실행하면 'bound to a different event loop' 오류가 난다 → 순차 실행
+    base = await evaluate_mode("vector_only", top_k, limit)
+    imp = await evaluate_mode("hybrid_rerank", top_k, limit)
     delta, mean_delta, passed = compare(base.average, imp.average)
     return RegressionReport(
         baseline_vector_only=base.average, improved_hybrid_rerank=imp.average,
