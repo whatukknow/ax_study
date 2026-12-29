@@ -1,0 +1,59 @@
+# mcp-server log during the MemorySaver smoke run (dummy SLACK_WEBHOOK_URL, no Slack message sent).
+
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│                                                                             │
+│                        ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                        █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                             │
+│                                                                             │
+│                                                                             │
+│                               FastMCP 4.2.12                                │
+│                            https://gofastmcp.com                            │
+│                                                                             │
+│                 🖥  Server:      CommonMCPServer, 4.2.12                     │
+│                 🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+[12/29/26 11:09:49] INFO     Starting MCP server               transport.py:445
+                             'CommonMCPServer' with transport                  
+                             'sse' on                                          
+                             http://127.0.0.1:8001/sse                         
+INFO:     Started server process [6632]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64906 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64908 - "POST /messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:64908 - "POST /messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:64908 - "POST /messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:64908 - "POST /messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54726 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54728 - "POST /messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54728 - "POST /messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54728 - "POST /messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54728 - "POST /messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54730 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54732 - "POST /messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54732 - "POST /messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54732 - "POST /messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54732 - "POST /messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51622 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51624 - "POST /messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51624 - "POST /messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51624 - "POST /messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51624 - "POST /messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51628 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51629 - "GET /sse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51632 - "POST /messages/?session_id=3d58c7cfacde48bda64862b2950cab58 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51633 - "POST /messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51632 - "POST /messages/?session_id=3d58c7cfacde48bda64862b2950cab58 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51633 - "POST /messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51632 - "POST /messages/?session_id=3d58c7cfacde48bda64862b2950cab58 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51633 - "POST /messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51632 - "POST /messages/?session_id=3d58c7cfacde48bda64862b2950cab58 HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51633 - "POST /messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 HTTP/1.1" 202 Accepted

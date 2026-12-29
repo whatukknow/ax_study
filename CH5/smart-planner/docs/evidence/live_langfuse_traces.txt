@@ -1,0 +1,8 @@
+# 2026-12-29 11:57 실행 후 Langfuse Cloud API(observations.get_many)로 다시 읽은 트레이스. 체크포인터는 MemorySaver.
+session=live-biz-001 trace_name=LangGraph tags=['hierarchical_team', 'subgraph', 'seongsu_popup'] trace_id=c1058760795e94fd531649ec4ecd2c4a observations=1
+session=live-mkt-001 trace_name=LangGraph tags=['seongsu_popup', 'supervisor_pattern', 'gpt-6-luna'] trace_id=2d0d9c5821a76d79946d9da3bce943e8 observations=1
+session=live-trip-001 trace_name=LangGraph tags=['hitl_resume'] trace_id=d9a00f73fa09d7e887b2a90994e6b895 observations=1
+session=live-trip-001 trace_name=LangGraph tags=['time_travel_rollback'] trace_id=e45f80287946cf9a374ebe70d665eb65 observations=1
+session=live-trip-001 trace_name=LangGraph tags=['hitl_resume'] trace_id=d93ef0b5b4fe0b59f01f0424828fa2a6 observations=1
+session=live-trip-001 trace_name=LangGraph tags=['hitl_resume'] trace_id=8cf7d96b041944fe775e3ab05b1e85be observations=1
+session=live-trip-001 trace_name=LangGraph tags=['gpt-6-luna', 'initial_plan', 'Gangneung'] trace_id=d4d7c10015e7ce460202df2f5c24d4ff observations=1

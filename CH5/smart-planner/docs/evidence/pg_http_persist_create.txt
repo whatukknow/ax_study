@@ -1,0 +1,23 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: Checkpointer is the real AsyncPostgresSaver on PostgreSQL (docker compose, pgvector/pg16).
+# NOTE: The MCP server used the real SLACK_WEBHOOK_URL (cards were sent) and Langfuse Cloud tracing was on.
+# NOTE: Slack button clicks are mock payloads posted to /v1/slack/interactions.
+
+=== persistence 1/2: create plan, then the app process exits
+POST /v1/planner/plans
+request: {"thread_id": "pg-persist-001", "city": "Jeonju", "max_budget": 200000, "prompt": "전주 당일치기 일정을 4개 항목 이내로 간단히 짜줘."}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-persist-001",
+    "status": "WAITING_APPROVAL",
+    "current_plan": "### 전주 당일치기 일정\n날씨는 **맑음**, 강수 확률은 **0%**입니다.\n\n1. **오전:** 한옥마을·경기전 관람 및 산책 — 10,000원  \n2. **점심:** 전주비빔밥 — 15,000원  \n3. **오후:** 남부시장·청년몰 구경 및 간식 — 10,000원  \n4. **마무리:** 전주천 산책 후 카페 — 15,000원  \n\n**예상 비용 합계: 50,000원**  \n예산 200,000원 이내이며, **150,000원 남습니다.**",
+    "is_interrupted": true
+  },
+  "responded_at": "2026-12-29T03:14:40.020920Z"
+}
+

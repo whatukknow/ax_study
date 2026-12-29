@@ -1,0 +1,151 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: PostgreSQL was NOT used. A scratch launcher replaced the checkpointer with LangGraph MemorySaver.
+# NOTE: The MCP server was started with a dummy SLACK_WEBHOOK_URL, so no Slack message was sent.
+
+=== planner: create plan
+POST /v1/planner/plans
+request: {"thread_id": "smoke-trip-001", "city": "Gangneung", "max_budget": 250000, "prompt": "강릉 당일치기 일정을 4개 항목 이내로 간단히 짜줘."}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "smoke-trip-001",
+    "status": "WAITING_APPROVAL",
+    "current_plan": "### 강릉 당일치기 일정\n\n| 순서 | 일정 | 예상 비용 |\n|---|---|---:|\n| 오전 | 강릉 이동 | 왕복 교통비 60,000원 |\n| 점심 | 강릉 시내에서 식사 | 15,000원 |\n| 오후 | 안목해변 산책 및 커피 | 7,000원 |\n| 저녁 | 식사 후 귀가 | 23,000원 |\n\n강릉은 **맑고 강수 확률 0%**로 확인되어 해변 산책하기 좋겠습니다. 예상 총비용은 **105,000원**으로, 예산 **250,000원**에서 **145,000원** 남습니다.",
+    "is_interrupted": true
+  },
+  "responded_at": "2026-12-29T02:10:11.123967Z"
+}
+
+=== planner: MODIFY
+POST /v1/planner/plans/smoke-trip-001/approval
+request: {"action": "MODIFY", "comment": "점심은 해산물 말고 다른 메뉴로 바꿔줘."}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "smoke-trip-001",
+    "status": "WAITING_APPROVAL",
+    "current_plan": "점심은 해산물 대신 **강릉 시내의 순두부찌개나 두부전골**로 추천할게요. 예상 점심 비용은 약 **15,000원**이며, 총예산은 기존과 같이 **105,000원**입니다.",
+    "is_interrupted": true
+  },
+  "responded_at": "2026-12-29T02:10:16.176727Z"
+}
+
+=== planner: Slack interactions APPROVE (mock payload, not a real Slack click)
+POST /v1/slack/interactions
+request: {"payload": "{\"user\": {\"name\": \"smoke-tester\"}, \"actions\": [{\"value\": \"{\\\"thread_id\\\": \\\"smoke-trip-001\\\", \\\"action\\\": \\\"APPROVE\\\"}\"}]}"}
+response: HTTP 200
+{
+  "replace_original": true,
+  "text": "✅ 승인 완료 (처리자: @smoke-tester)\n\n*최종 일정 상태:* CONFIRMED"
+}
+
+=== planner: boundary - approval on a session that is not waiting
+POST /v1/planner/plans/smoke-trip-001/approval
+request: {"action": "APPROVE"}
+response: HTTP 400
+{
+  "success": false,
+  "code": "BAD_REQUEST",
+  "message": "현재 승인 대기 중인 세션이 아닙니다.",
+  "errors": null,
+  "data": null,
+  "responded_at": "2026-12-29T02:10:16.199776Z"
+}
+
+=== planner: boundary - steps_back too large
+POST /v1/planner/plans/smoke-trip-001/rollback
+request: {"steps_back": 99, "override_instruction": "x"}
+response: HTTP 400
+{
+  "success": false,
+  "code": "BAD_REQUEST",
+  "message": "되돌릴 체크포인트가 부족합니다. (저장된 스냅샷: 10개)",
+  "errors": null,
+  "data": null,
+  "responded_at": "2026-12-29T02:10:16.205576Z"
+}
+
+=== planner: rollback (time travel fork)
+POST /v1/planner/plans/smoke-trip-001/rollback
+request: {"steps_back": 1, "override_instruction": "비가 온다고 가정하고 실내 위주 일정으로 바꿔줘."}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "smoke-trip-001",
+    "status": "WAITING_APPROVAL",
+    "forked_plan": "비가 온다고 가정해 **실내 위주 일정**으로 바꿨어요. 참고로 조회된 강릉 날씨는 현재 맑음, 강수 확률 0%지만 요청대로 우천 대비 일정으로 구성했습니다.\n\n1. **오전:** 강릉 이동 — 왕복 교통비 약 60,000원  \n2. **점심:** 해산물 대신 순두부찌개 — 약 15,000원  \n3. **오후:** 실내 전시·박물관 관람 — 약 12,000원  \n4. **저녁:** 실내 카페에서 쉬었다가 식사 후 귀가 — 약 30,000원  \n\n**예상 총비용은 117,000원**으로, 예산 250,000원 이내입니다. 당일 운영 여부와 입장료는 방문 전에 확인해 주세요.",
+    "metadata": {
+      "restored_checkpoint_id": "1f2032cf-b921-685e-8007-a7472ef83906"
+    }
+  },
+  "responded_at": "2026-12-29T02:10:23.947558Z"
+}
+
+=== planner: REJECT
+POST /v1/planner/plans/smoke-trip-001/approval
+request: {"action": "REJECT", "comment": "일정 취소"}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "smoke-trip-001",
+    "status": "DRAFT",
+    "current_plan": "[반려 처리]: 일정 취소",
+    "is_interrupted": false
+  },
+  "responded_at": "2026-12-29T02:10:23.964088Z"
+}
+
+=== marketing: campaign
+POST /v1/marketing/campaigns
+request: {"thread_id": "smoke-mkt-001", "concept_theme": "성수동 레트로 디저트 팝업스토어"}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "smoke-mkt-001",
+    "status": "COMPLETED",
+    "final_output": "### 1. 릴스·쇼츠 후킹 썸네일 카피\n- **그때 그 맛, 이렇게 힙해졌다고?**\n- **내 취향대로 꾸미는 추억 한입**\n- **성수에서 발견한 레트로 디저트 보물상자**\n\n### 2. 팝업스토어 메인 슬로건\n**추억은 그대로, 디저트는 새롭게.**\n\n### 3. 방문 인증샷 바이럴 해시태그\n#성수동팝업 #성수디저트 #레트로디저트 #뉴트로한입 #추억소환 #내가꾸민디저트 #성수핫플 #한정판굿즈 #레트로감성 #오늘의디저트",
+    "execution_history": [
+      "[성수동 트렌드 분석]:\n### 성수동 2030 타깃 트렌드 2가지와 적용 포인트\n\n| 트렌드 | 최근 주목받는 요소 | 팝업 적용 핵심 |\n|---|---|---|\n| **뉴트로 디저트의 현대적 재해석** | 익숙한 옛 간식에 세련된 비주얼과 새로운 맛을 더한 ‘추억 소환형’ 메뉴 | 옛날 빵·빙수·아이스크림을 요즘 감각으로 재구성하세요. 예: **쑥·흑임자 크림을 넣은 레트로 케이크**, 작은 크기의 모나카 세트. 저당·한입 사이즈 선택지도 더하면 부담 없이 즐기기 좋습니다. |\n| **참여형 경험과 수집형 굿즈** | 단순 구매보다 직접 고르고 꾸미는 체험, 인증하고 싶은 한정판 굿즈에 관심 | 토핑·포장지를 직접 고르는 **커스텀 디저트 바**를 운영하고, 옛 과자 봉지풍 스티커·성냥갑형 키링 등을 한정 판매하세요. 메뉴와 굿즈에 시리즈 구성을 더하면 재방문과 인증샷을 유도할 수 있습니다. |\n\n**핵심 방향:** ‘옛날 감성’을 그대로 복제하기보다, **익숙한 맛은 살리고 비주얼·체험·굿즈는 새롭게** 만드는 것이 성수동 팝업에 잘 맞습니다.",
+      "[바이럴 카피 기획]:\n### 1. 릴스·쇼츠 후킹 썸네일 카피\n- **그때 그 맛, 이렇게 힙해졌다고?**\n- **내 취향대로 꾸미는 추억 한입**\n- **성수에서 발견한 레트로 디저트 보물상자**\n\n### 2. 팝업스토어 메인 슬로건\n**추억은 그대로, 디저트는 새롭게.**\n\n### 3. 방문 인증샷 바이럴 해시태그\n#성수동팝업 #성수디저트 #레트로디저트 #뉴트로한입 #추억소환 #내가꾸민디저트 #성수핫플 #한정판굿즈 #레트로감성 #오늘의디저트"
+    ]
+  },
+  "responded_at": "2026-12-29T02:10:37.435099Z"
+}
+
+=== business: project
+POST /v1/business/projects
+request: {"project_id": "smoke-biz-001", "project_vision": "성수동 2030을 겨냥한 시그니처 디저트 팝업 런칭"}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "project_id": "smoke-biz-001",
+    "status": "LAUNCH_READY",
+    "final_output": "## 시그니처 디저트: **성수 그린하우스 크랙돔**\n\n### 1. 메뉴명 및 핵심 플레이팅 비주얼\n말차색 돔을 접시 중앙에 올리고, 손님 앞에서 따뜻한 라즈베리 소스를 부어 돔을 깨뜨리는 디저트입니다. 돔이 갈라지며 속의 크림과 과일층이 드러나 사진·영상에 담기 좋은 순간을 만듭니다.\n\n- **플레이팅:** 검은색 접시 위에 말차 돔, 바삭한 사블레, 생딸기와 식용 꽃을 배치\n- **컬러 대비:** 짙은 말차 그린, 아이보리 크림, 라즈베리 레드\n- **연출 포인트:** 소스는 작은 피처에 따로 제공해 테이블에서 붓도록 구성\n\n### 2. 주요 플레이버 및 재료 조합\n- **돔:** 말차 화이트초콜릿 쉘\n- **속:** 바닐라 무스, 유자 커드, 딸기 콩포트\n- **식감:** 버터 사블레와 크리스피 크럼블\n- **마무리:** 라즈베리·유자 소스, 생딸기, 식용 꽃\n\n쌉쌀한 말차와 달콤한 화이트초콜릿을 유자의 산미와 딸기의 향으로 균형 잡았습니다.\n\n### 3. 권장 판매가 및 타겟 원가율\n- **권장 판매가:** 12,900원\n- **타겟 원가율:** 30% 내외\n- **목표 재료 원가:** 1개당 약 3,870원 이내\n\n원가율은 **식재료비 기준**이며, 팝업 운영 전 실제 매입 단가와 돔 제작 손실률을 반영해 조정하는 것을 권장합니다."
+  },
+  "responded_at": "2026-12-29T02:10:47.202913Z"
+}
+

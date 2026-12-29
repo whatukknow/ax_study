@@ -1,0 +1,170 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: Checkpointer is the real AsyncPostgresSaver on PostgreSQL (docker compose, pgvector/pg16).
+# NOTE: The MCP server used the real SLACK_WEBHOOK_URL (cards were sent) and Langfuse Cloud tracing was on.
+# NOTE: Slack button clicks are mock payloads posted to /v1/slack/interactions.
+
+=== planner: create plan
+POST /v1/planner/plans
+request: {"thread_id": "pg-trip-001", "city": "Gangneung", "max_budget": 250000, "prompt": "강릉 당일치기 일정을 4개 항목 이내로 간단히 짜줘."}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-trip-001",
+    "status": "WAITING_APPROVAL",
+    "current_plan": "## 강릉 당일치기 일정\n\n강릉은 **맑고 강수 확률 0%**로 확인됐어요. 아래 비용은 1인 기준 예상 금액입니다.\n\n| 순서 | 일정 | 예상 비용 |\n|---|---|---:|\n| 오전 | 서울↔강릉 왕복 교통 | 120,000원 |\n| 오전~점심 | 경포해변 산책 및 주변 이동 | 10,000원 |\n| 점심 | 초당순두부 식사 | 20,000원 |\n| 오후 | 안목해변 산책 및 카페 | 12,000원 |\n\n**예상 총액은 162,000원**으로, 예산 250,000원 안에서 **88,000원 남습니다.** 교통비는 출발지와 예약 시점에 따라 달라질 수 있어요.",
+    "is_interrupted": true
+  },
+  "responded_at": "2026-12-29T03:12:51.965766Z"
+}
+
+=== planner: MODIFY
+POST /v1/planner/plans/pg-trip-001/approval
+request: {"action": "MODIFY", "comment": "점심은 해산물 말고 다른 메뉴로 바꿔줘."}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-trip-001",
+    "status": "WAITING_APPROVAL",
+    "current_plan": "점심을 **해산물이 아닌 닭갈비**로 반영했어요.\n\n- 왕복 교통: 120,000원\n- 경포해변 산책·이동: 10,000원\n- 닭갈비 점심: 18,000원\n- 안목해변 카페: 12,000원\n\n**예상 총액 160,000원**, 예산 내이며 **90,000원 남습니다.**",
+    "is_interrupted": true
+  },
+  "responded_at": "2026-12-29T03:12:59.039233Z"
+}
+
+=== planner: Slack interactions APPROVE (mock payload, not a real Slack click)
+POST /v1/slack/interactions
+request: {"payload": "{\"user\": {\"name\": \"local-tester\"}, \"actions\": [{\"value\": \"{\\\"thread_id\\\": \\\"pg-trip-001\\\", \\\"action\\\": \\\"APPROVE\\\"}\"}]}"}
+response: HTTP 200
+{
+  "replace_original": true,
+  "text": "✅ 승인 완료 (처리자: @local-tester)\n\n*최종 일정 상태:* CONFIRMED"
+}
+
+=== planner: boundary - approval on a session that is not waiting
+POST /v1/planner/plans/pg-trip-001/approval
+request: {"action": "APPROVE"}
+response: HTTP 400
+{
+  "success": false,
+  "code": "BAD_REQUEST",
+  "message": "현재 승인 대기 중인 세션이 아닙니다.",
+  "errors": null,
+  "data": null,
+  "responded_at": "2026-12-29T03:12:59.064984Z"
+}
+
+=== planner: boundary - steps_back too large
+POST /v1/planner/plans/pg-trip-001/rollback
+request: {"steps_back": 99, "override_instruction": "x"}
+response: HTTP 400
+{
+  "success": false,
+  "code": "BAD_REQUEST",
+  "message": "되돌릴 체크포인트가 부족합니다. (저장된 스냅샷: 12개)",
+  "errors": null,
+  "data": null,
+  "responded_at": "2026-12-29T03:12:59.076758Z"
+}
+
+=== planner: rollback (time travel fork)
+POST /v1/planner/plans/pg-trip-001/rollback
+request: {"steps_back": 1, "override_instruction": "비가 온다고 가정하고 실내 위주 일정으로 바꿔줘."}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-trip-001",
+    "status": "WAITING_APPROVAL",
+    "forked_plan": "비가 온다고 가정해 **실내 위주 4개 일정**으로 바꿨어요. 실제 조회 날씨는 맑음으로 나왔지만, 요청대로 비 오는 상황에 맞췄습니다.\n\n1. **서울↔강릉 왕복 이동** — 약 120,000원  \n2. **참소리축음기·에디슨과학박물관 관람** — 약 15,000원  \n3. **닭갈비 점심** — 약 18,000원  \n4. **안목해변 실내 카페에서 휴식** — 약 12,000원  \n\n**예상 총액은 165,000원**으로 예산 250,000원 안이며, **85,000원 남습니다.** 교통비와 입장료는 예약·운영 상황에 따라 달라질 수 있어요.",
+    "metadata": {
+      "restored_checkpoint_id": "1f20335b-f63d-621f-8009-5a98fbb04346"
+    }
+  },
+  "responded_at": "2026-12-29T03:13:10.723820Z"
+}
+
+=== planner: REJECT
+POST /v1/planner/plans/pg-trip-001/approval
+request: {"action": "REJECT", "comment": "일정 취소"}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-trip-001",
+    "status": "DRAFT",
+    "current_plan": "[반려 처리]: 일정 취소",
+    "is_interrupted": false
+  },
+  "responded_at": "2026-12-29T03:13:10.741951Z"
+}
+
+=== marketing: campaign
+POST /v1/marketing/campaigns
+request: {"thread_id": "pg-mkt-001", "concept_theme": "성수동 레트로 디저트 팝업스토어"}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-mkt-001",
+    "status": "COMPLETED",
+    "final_output": "### 1. 릴스·쇼츠 후킹 썸네일 카피\n1. **문방구에서 먹던 그 맛, 이렇게 힙해졌다고?**\n2. **추억의 디저트가 랜덤 굿즈까지 달고 돌아왔다**\n3. **먹고 꾸미고 찍고! 성수에서 만나는 뉴트로 한 입**\n\n### 2. 팝업스토어 메인 슬로건\n**그때의 추억을, 오늘의 디저트로 꺼내 먹다.**\n\n### 3. 방문 인증샷 바이럴 해시태그\n#성수뉴트로디저트 #그때그맛오늘의맛 #추억한입 #성수팝업 #먹고꾸미고소장하고 #레트로디저트 ",
+    "execution_history": [
+      "[성수동 트렌드 분석]:\n| 트렌드 | 성수동 2030의 반응 포인트 | 팝업 적용 요소 |\n|---|---|---|\n| **뉴트로 디저트의 현대적 재해석** | 익숙한 옛 간식을 세련된 비주얼·새로운 맛으로 바꾼 제품에 관심. 추억과 ‘처음 보는 재미’를 함께 제공 | 옛날 케이크·아이스크림·문방구 간식을 오늘날 감각으로 재해석. 레트로 패키지는 살리되 맛과 플레이팅은 현대적으로 구성 |\n| **경험형 굿즈와 수집·인증 문화** | 먹는 것뿐 아니라 직접 꾸미고, 찍고, 소장하는 경험을 중시. 한정판·랜덤 요소가 방문 동기를 높임 | 디저트 패키지를 굿즈처럼 디자인하고 스티커·키링·성냥갑 등 한정 굿즈 운영. 포토존과 토핑·포장 커스터마이징으로 인증할 거리를 제공 |\n\n**핵심 방향:** ‘그때 그 맛’을 그대로 재현하기보다 **추억을 새롭게 먹고, 소장하고, 공유하는 팝업**으로 설계하세요.",
+      "[바이럴 카피 기획]:\n### 1. 릴스·쇼츠 후킹 썸네일 카피\n1. **문방구에서 먹던 그 맛, 이렇게 힙해졌다고?**\n2. **추억의 디저트가 랜덤 굿즈까지 달고 돌아왔다**\n3. **먹고 꾸미고 찍고! 성수에서 만나는 뉴트로 한 입**\n\n### 2. 팝업스토어 메인 슬로건\n**그때의 추억을, 오늘의 디저트로 꺼내 먹다.**\n\n### 3. 방문 인증샷 바이럴 해시태그\n#성수뉴트로디저트 #그때그맛오늘의맛 #추억한입 #성수팝업 #먹고꾸미고소장하고 #레트로디저트 "
+    ]
+  },
+  "responded_at": "2026-12-29T03:13:22.902551Z"
+}
+
+=== business: project
+POST /v1/business/projects
+request: {"project_id": "pg-biz-001", "project_vision": "성수동 2030을 겨냥한 시그니처 디저트 팝업 런칭"}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "project_id": "pg-biz-001",
+    "status": "LAUNCH_READY",
+    "final_output": "## 시그니처 디저트: **성수의 파편 — 딸기·유자 글라스 돔**\n\n### 1. 핵심 플레이팅 비주얼\n검은색 얇은 코코아 사블레 위에 딸기 무스를 돔 형태로 올리고, 그 위를 **투명한 설탕 글라스 조각**으로 감싸듯 장식합니다. 돔 안쪽에는 유자 크림과 딸기 콩포트를 층으로 넣어, 스푼으로 깨뜨리면 단면과 색이 드러나는 ‘브레이크 오픈’ 경험을 연출합니다. 은은한 금박과 식용 꽃을 더해 촬영 시 반짝임과 색 대비를 살립니다.\n\n### 2. 플레이버 및 재료 조합\n- **딸기 무스:** 달콤하고 부드러운 중심 맛  \n- **유자 크림:** 상큼한 산미로 무스의 무게감 보완  \n- **딸기 콩포트:** 과육 식감과 진한 딸기 풍미  \n- **코코아 사블레:** 바삭한 식감과 쌉싸름한 대비  \n- **투명 설탕 글라스·금박·식용 꽃:** 시각적 포인트  \n\n### 3. 권장 판매가 및 타겟 원가율\n- **권장 판매가:** 12,800원  \n- **타겟 식재료 원가율:** 28~32%  \n- **목표 식재료 원가:** 개당 약 3,600~4,100원  \n\n투명 글라스는 습기에 약하므로 **제공 직전 장식**을 권장합니다. 사진 촬영을 유도하는 비주얼과 깨뜨리는 재미를 함께 제공해 팝업의 대표 메뉴로 활용하기 좋습니다."
+  },
+  "responded_at": "2026-12-29T03:13:31.096117Z"
+}
+
+=== persistence 1/2: create plan, then the app process exits
+POST /v1/planner/plans
+request: {"thread_id": "pg-persist-001", "city": "Jeonju", "max_budget": 200000, "prompt": "전주 당일치기 일정을 4개 항목 이내로 간단히 짜줘."}
+response: HTTP 201
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-persist-001",
+    "status": "WAITING_APPROVAL",
+    "current_plan": "## 전주 당일치기 일정\n\n날씨는 **맑음**, 강수 확률은 **0%**로 야외 관광하기 좋습니다.\n\n1. **오전:** 전주 한옥마을 산책 및 경기전 관람 — 약 10,000원  \n2. **점심:** 전주비빔밥 — 약 15,000원  \n3. **오후:** 전동성당과 남부시장 구경, 간식 — 약 10,000원  \n4. **저녁 전:** 카페에서 휴식 후 귀가 — 약 15,000원  \n\n**예상 총비용: 50,000원**  \n예산 200,000원 이내이며, **150,000원 남습니다.** 교통비는 포함하지 않았습니다.",
+    "is_interrupted": true
+  },
+  "responded_at": "2026-12-29T03:13:41.558152Z"
+}
+

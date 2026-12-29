@@ -1,0 +1,19 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: Checkpointer is the real AsyncPostgresSaver on PostgreSQL (docker compose, pgvector/pg16).
+# NOTE: The MCP server used the real SLACK_WEBHOOK_URL (cards were sent) and Langfuse Cloud tracing was on.
+# NOTE: Slack button clicks are mock payloads posted to /v1/slack/interactions.
+
+2026-12-29 12:14:45 [INFO] uvicorn.error (server.py:104) - Started server process [43656]
+2026-12-29 12:14:45 [INFO] uvicorn.error (on.py:48) - Waiting for application startup.
+2026-12-29 12:14:45 [INFO] main (main.py:15) - 애플리케이션 시작: 전역 인프라 및 체크포인터 초기화...
+2026-12-29 12:14:45 [INFO] smart-planner\src\shared\infra\database.py (database.py:16) - [DB] 전역 PostgreSQL 풀 초기화 시작
+2026-12-29 12:14:47 [INFO] smart-planner\src\shared\infra\database.py (database.py:29) - [DB] PostgresSaver 테이블 마이그레이션 완료
+2026-12-29 12:14:47 [INFO] uvicorn.error (on.py:62) - Application startup complete.
+2026-12-29 12:14:47 [INFO] uvicorn.error (server.py:235) - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-29 12:14:48 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:60022 - "POST /v1/planner/plans/pg-persist-001/approval HTTP/1.1" 200
+2026-12-29 12:14:48 [INFO] uvicorn.error (server.py:286) - Shutting down
+2026-12-29 12:14:48 [INFO] uvicorn.error (on.py:67) - Waiting for application shutdown.
+2026-12-29 12:14:48 [INFO] main (main.py:18) - 애플리케이션 종료: 리소스 해제...
+2026-12-29 12:14:49 [INFO] smart-planner\src\shared\infra\database.py (database.py:34) - [DB] 전역 PostgreSQL 풀 종료 완료
+2026-12-29 12:14:49 [INFO] uvicorn.error (on.py:76) - Application shutdown complete.
+2026-12-29 12:14:49 [INFO] uvicorn.error (server.py:114) - Finished server process [43656]

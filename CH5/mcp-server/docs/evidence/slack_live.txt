@@ -1,0 +1,3 @@
+실제 Slack Webhook 검증 2026-12-29 11:39 (mcp SDK sse_client -> 127.0.0.1:8001, Webhook URL은 기록하지 않음)
+tools/list: ['evaluate_budget', 'get_weather', 'send_slack_approval']
+tools/call send_slack_approval: {"success":true,"status_code":200}

@@ -1,0 +1,23 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: Checkpointer is the real AsyncPostgresSaver on PostgreSQL (docker compose, pgvector/pg16).
+# NOTE: The MCP server used the real SLACK_WEBHOOK_URL (cards were sent) and Langfuse Cloud tracing was on.
+# NOTE: Slack button clicks are mock payloads posted to /v1/slack/interactions.
+
+=== persistence 2/2: NEW app process approves the plan created before restart
+POST /v1/planner/plans/pg-persist-001/approval
+request: {"action": "APPROVE"}
+response: HTTP 200
+{
+  "success": true,
+  "code": "OK",
+  "message": "요청이 성공적으로 처리되었습니다.",
+  "errors": null,
+  "data": {
+    "thread_id": "pg-persist-001",
+    "status": "CONFIRMED",
+    "current_plan": "[승인 완료]: 원안 승인",
+    "is_interrupted": false
+  },
+  "responded_at": "2026-12-29T03:14:48.145168Z"
+}
+

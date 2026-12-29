@@ -1,0 +1,103 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: PostgreSQL was NOT used. A scratch launcher replaced the checkpointer with LangGraph MemorySaver.
+# NOTE: The MCP server was started with a dummy SLACK_WEBHOOK_URL, so no Slack message was sent.
+
+2026-12-29 11:09:55 [INFO] uvicorn.error (server.py:104) - Started server process [34020]
+2026-12-29 11:09:55 [INFO] uvicorn.error (on.py:48) - Waiting for application startup.
+2026-12-29 11:09:55 [INFO] main (main.py:15) - 애플리케이션 시작: 전역 인프라 및 체크포인터 초기화...
+2026-12-29 11:09:55 [INFO] smoke (smoke.py:63) - MemorySaver checkpointer in use (PostgreSQL not available)
+2026-12-29 11:09:55 [INFO] uvicorn.error (on.py:62) - Application startup complete.
+2026-12-29 11:09:55 [INFO] uvicorn.error (server.py:235) - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-29 11:09:59 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:09:59 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:09:59 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 "HTTP/1.1 202 Accepted"
+2026-12-29 11:09:59 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 "HTTP/1.1 202 Accepted"
+2026-12-29 11:09:59 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:01 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:02 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=551a4ad8d36a4c5fa16dc6ac1dd39c12 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:05 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:10:06 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:10:06 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:06 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:06 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:06 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=78a9e2b0bd2c4d4fb259ff1f86d228f8 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:07 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:08 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:10:08 [INFO] CH5\smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:24) - [Slack Remote Adapter] 공용 MCP 서버로 알림 전송 위임: thread=smoke-trip-001
+2026-12-29 11:10:08 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:10:09 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:09 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:09 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:11 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ba2457191d7149c49603adc8ac7d9ce1 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:11 [WARNING] CH5\smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:41) - [Slack Remote Adapter] 알림 전송 실패 응답: {'success': False, 'error': 'ConnectError'}
+2026-12-29 11:10:11 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/planner/plans HTTP/1.1" 201
+2026-12-29 11:10:12 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:13 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:10:13 [INFO] CH5\smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:24) - [Slack Remote Adapter] 공용 MCP 서버로 알림 전송 위임: thread=smoke-trip-001
+2026-12-29 11:10:13 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:10:14 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:14 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:14 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:16 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ede567ee169949bfafbd7e6ce50cf046 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:16 [WARNING] CH5\smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:41) - [Slack Remote Adapter] 알림 전송 실패 응답: {'success': False, 'error': 'ConnectError'}
+2026-12-29 11:10:16 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/planner/plans/smoke-trip-001/approval HTTP/1.1" 200
+2026-12-29 11:10:16 [INFO] CH5\smart-planner\src\planner\presentation\routers\v1\slack_router.py (slack_router.py:36) - [Slack] smoke-tester님이 APPROVE 액션 클릭 (thread: smoke-trip-001)
+2026-12-29 11:10:16 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/slack/interactions HTTP/1.1" 200
+2026-12-29 11:10:16 [WARNING] shared.core.exception_handlers (exception_handlers.py:13) - 비즈니스 예외 [BAD_REQUEST]: 현재 승인 대기 중인 세션이 아닙니다. (path: /v1/planner/plans/smoke-trip-001/approval)
+2026-12-29 11:10:16 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/planner/plans/smoke-trip-001/approval HTTP/1.1" 400
+2026-12-29 11:10:16 [WARNING] shared.core.exception_handlers (exception_handlers.py:13) - 비즈니스 예외 [BAD_REQUEST]: 되돌릴 체크포인트가 부족합니다. (저장된 스냅샷: 10개) (path: /v1/planner/plans/smoke-trip-001/rollback)
+2026-12-29 11:10:16 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/planner/plans/smoke-trip-001/rollback HTTP/1.1" 400
+2026-12-29 11:10:16 [INFO] CH5\smart-planner\src\planner\infrastructure\langgraph\engine.py (engine.py:181) - [TimeTravel] 복원 목표 Checkpoint ID: 1f2032cf-b921-685e-8007-a7472ef83906
+2026-12-29 11:10:17 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:18 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=3d58c7cfacde48bda64862b2950cab58 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=3d58c7cfacde48bda64862b2950cab58 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=3d58c7cfacde48bda64862b2950cab58 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:19 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=3d58c7cfacde48bda64862b2950cab58 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:21 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=ebdee252f8524b4fa0767a2fa3fc5414 "HTTP/1.1 202 Accepted"
+2026-12-29 11:10:23 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:23 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:10:23 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/planner/plans/smoke-trip-001/rollback HTTP/1.1" 200
+2026-12-29 11:10:23 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/planner/plans/smoke-trip-001/approval HTTP/1.1" 200
+2026-12-29 11:10:23 [INFO] CH5\smart-planner\src\marketing\application\service.py (service.py:11) - [Application] 성수동 팝업 마케팅 기획 요청: thread=smoke-mkt-001, theme=성수동 레트로 디저트 팝업스토어
+2026-12-29 11:10:26 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:26 [INFO] CH5\smart-planner\src\marketing\infrastructure\langgraph\supervisor.py (supervisor.py:34) - [Marketing Supervisor] 팀장 판단: next_worker=trend_researcher (이유: 현재까지 진행된 작업이 없으므로 성수동 레트로 디저트 팝업스토어 기획에 필요한 성수 트렌드 분석을 먼저 요청합니다.)
+2026-12-29 11:10:28 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:31 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:31 [INFO] CH5\smart-planner\src\marketing\infrastructure\langgraph\workers.py (workers.py:33) - [Worker: Trend Researcher] 트렌드 분석 완료: ### 성수동 2030 타깃 트렌드 2가지와 적용 포인트
+
+| 트렌드 | 최근 주목받는 요...
+2026-12-29 11:10:33 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:33 [INFO] CH5\smart-planner\src\marketing\infrastructure\langgraph\supervisor.py (supervisor.py:34) - [Marketing Supervisor] 팀장 판단: next_worker=copywriter (이유: 성수동 2030 타깃 트렌드 분석은 완료되었습니다. 뉴트로 디저트의 현대적 재해석과 참여형 경험·수집형 굿즈 방향을 반영한 바이럴 카피, 인스타그램 카피 및 슬로건 기획이 아직 없으므로 copywriter에게 작성을 요청합니다.)
+2026-12-29 11:10:33 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:35 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:35 [INFO] CH5\smart-planner\src\marketing\infrastructure\langgraph\workers.py (workers.py:54) - [Worker: Copywriter] 바이럴 카피 작성 완료: ### 1. 릴스·쇼츠 후킹 썸네일 카피
+- **그때 그 맛, 이렇게 힙해졌다고?**
+- ...
+2026-12-29 11:10:37 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:37 [INFO] CH5\smart-planner\src\marketing\infrastructure\langgraph\supervisor.py (supervisor.py:34) - [Marketing Supervisor] 팀장 판단: next_worker=FINISH (이유: 성수동 2030 타깃 트렌드 분석이 완료되었고, 릴스·쇼츠 후킹 카피와 메인 슬로건, 방문 인증샷 해시태그까지 마련되어 바이럴 카피 기획도 충분히 완성되었습니다.)
+2026-12-29 11:10:37 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/marketing/campaigns HTTP/1.1" 201
+2026-12-29 11:10:37 [INFO] CH5\smart-planner\src\business\application\service.py (service.py:11) - [Application] 성수 팝업 신사업 프로젝트 시작: project_id=smoke-biz-001
+2026-12-29 11:10:38 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:38 [INFO] CH5\smart-planner\src\business\infrastructure\langgraph\headquarter_supervisor.py (headquarter_supervisor.py:29) - [Top Headquarter] 본부장 지시: fnb_product_team (근거: F&B 상품 스펙 보고서가 아직 수립되지 않았으므로, 시그니처 디저트의 상품 기획 및 스펙·원가 산정을 F&B 상품팀에 위임합니다.)
+2026-12-29 11:10:38 [INFO] CH5\smart-planner\src\business\infrastructure\langgraph\workflow.py (workflow.py:15) - [Hierarchy] 총괄 본부장 -> F&B 상품기획팀 서브그래프로 작업 위임
+2026-12-29 11:10:39 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized
+2026-12-29 11:10:45 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:45 [INFO] CH5\smart-planner\src\business\infrastructure\langgraph\subgraphs\fnb_team.py (fnb_team.py:37) - [Sub-Team: F&B Product] 메뉴 기획 및 원가 산정 완료: ## 시그니처 디저트: **성수 그린하우스 크랙돔**
+
+### 1. 메뉴명 및 핵심 플레이...
+2026-12-29 11:10:45 [INFO] CH5\smart-planner\src\business\infrastructure\langgraph\workflow.py (workflow.py:25) - [Hierarchy] F&B 상품기획팀 -> 총괄 본부장 복귀 (recipe_and_costing -> final_launch_spec)
+2026-12-29 11:10:47 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:10:47 [INFO] CH5\smart-planner\src\business\infrastructure\langgraph\headquarter_supervisor.py (headquarter_supervisor.py:29) - [Top Headquarter] 본부장 지시: FINISH (근거: F&B 상품 스펙 보고서가 승인 완료되어 최종 스펙이 확정되었습니다.)
+2026-12-29 11:10:47 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55514 - "POST /v1/business/projects HTTP/1.1" 201
+2026-12-29 11:10:47 [INFO] uvicorn.error (server.py:286) - Shutting down
+2026-12-29 11:10:47 [INFO] uvicorn.error (on.py:67) - Waiting for application shutdown.
+2026-12-29 11:10:47 [INFO] main (main.py:18) - 애플리케이션 종료: 리소스 해제...
+2026-12-29 11:10:47 [INFO] uvicorn.error (on.py:76) - Application shutdown complete.
+2026-12-29 11:10:47 [INFO] uvicorn.error (server.py:114) - Finished server process [34020]
+2026-12-29 11:10:48 [ERROR] opentelemetry.exporter.otlp.proto.http.trace_exporter (http.py:221) - Failed to export spans batch code: 401, reason: Unauthorized

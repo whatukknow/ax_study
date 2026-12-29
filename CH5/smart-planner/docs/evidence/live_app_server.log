@@ -1,0 +1,93 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: PostgreSQL was NOT used. A scratch launcher replaced the checkpointer with LangGraph MemorySaver.
+# NOTE: The MCP server used the real SLACK_WEBHOOK_URL (cards were sent) and Langfuse Cloud tracing was on.
+# NOTE: Slack button clicks are mock payloads posted to /v1/slack/interactions.
+
+2026-12-29 11:55:26 [INFO] uvicorn.error (server.py:104) - Started server process [42668]
+2026-12-29 11:55:26 [INFO] uvicorn.error (on.py:48) - Waiting for application startup.
+2026-12-29 11:55:26 [INFO] main (main.py:15) - 애플리케이션 시작: 전역 인프라 및 체크포인터 초기화...
+2026-12-29 11:55:26 [INFO] smoke (live_run.py:75) - MemorySaver checkpointer in use (PostgreSQL not available)
+2026-12-29 11:55:26 [INFO] uvicorn.error (on.py:62) - Application startup complete.
+2026-12-29 11:55:26 [INFO] uvicorn.error (server.py:235) - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-29 11:55:31 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:55:31 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:55:31 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=27f1963ede054582a025dd1c9814fa99 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=fe570759956d4385aba94b0037e94332 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=27f1963ede054582a025dd1c9814fa99 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=fe570759956d4385aba94b0037e94332 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=27f1963ede054582a025dd1c9814fa99 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=fe570759956d4385aba94b0037e94332 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:32 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=27f1963ede054582a025dd1c9814fa99 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:36 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=fe570759956d4385aba94b0037e94332 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:40 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:55:40 [INFO] smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:24) - [Slack Remote Adapter] 공용 MCP 서버로 알림 전송 위임: thread=live-trip-001
+2026-12-29 11:55:40 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:55:41 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=c6ad5d8d49024046aab2e2e6c081d796 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:41 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=c6ad5d8d49024046aab2e2e6c081d796 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:41 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=c6ad5d8d49024046aab2e2e6c081d796 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:41 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=c6ad5d8d49024046aab2e2e6c081d796 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:41 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/planner/plans HTTP/1.1" 201
+2026-12-29 11:55:45 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:55:45 [INFO] smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:24) - [Slack Remote Adapter] 공용 MCP 서버로 알림 전송 위임: thread=live-trip-001
+2026-12-29 11:55:45 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:55:46 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=18a340551efa4a67abfb6641aea9012d "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:46 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=18a340551efa4a67abfb6641aea9012d "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:46 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=18a340551efa4a67abfb6641aea9012d "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:46 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=18a340551efa4a67abfb6641aea9012d "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:46 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/planner/plans/live-trip-001/approval HTTP/1.1" 200
+2026-12-29 11:55:46 [INFO] smart-planner\src\planner\presentation\routers\v1\slack_router.py (slack_router.py:36) - [Slack] local-tester님이 APPROVE 액션 클릭 (thread: live-trip-001)
+2026-12-29 11:55:46 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/slack/interactions HTTP/1.1" 200
+2026-12-29 11:55:46 [WARNING] shared.core.exception_handlers (exception_handlers.py:13) - 비즈니스 예외 [BAD_REQUEST]: 현재 승인 대기 중인 세션이 아닙니다. (path: /v1/planner/plans/live-trip-001/approval)
+2026-12-29 11:55:46 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/planner/plans/live-trip-001/approval HTTP/1.1" 400
+2026-12-29 11:55:46 [WARNING] shared.core.exception_handlers (exception_handlers.py:13) - 비즈니스 예외 [BAD_REQUEST]: 되돌릴 체크포인트가 부족합니다. (저장된 스냅샷: 8개) (path: /v1/planner/plans/live-trip-001/rollback)
+2026-12-29 11:55:46 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/planner/plans/live-trip-001/rollback HTTP/1.1" 400
+2026-12-29 11:55:46 [INFO] smart-planner\src\planner\infrastructure\langgraph\engine.py (engine.py:181) - [TimeTravel] 복원 목표 Checkpoint ID: 1f203335-7e5e-6e4f-8005-fbf32d29dd86
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=7809f1994d1241ca965255395d5bde22 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=cdeb2a03aeb84330bd28a08ed3ef92f5 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=7809f1994d1241ca965255395d5bde22 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=cdeb2a03aeb84330bd28a08ed3ef92f5 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=7809f1994d1241ca965255395d5bde22 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=cdeb2a03aeb84330bd28a08ed3ef92f5 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:49 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=cdeb2a03aeb84330bd28a08ed3ef92f5 "HTTP/1.1 202 Accepted"
+2026-12-29 11:55:58 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=7809f1994d1241ca965255395d5bde22 "HTTP/1.1 202 Accepted"
+2026-12-29 11:56:02 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 11:56:02 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/planner/plans/live-trip-001/rollback HTTP/1.1" 200
+2026-12-29 11:56:02 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/planner/plans/live-trip-001/approval HTTP/1.1" 200
+2026-12-29 11:56:02 [INFO] smart-planner\src\marketing\application\service.py (service.py:11) - [Application] 성수동 팝업 마케팅 기획 요청: thread=live-mkt-001, theme=성수동 레트로 디저트 팝업스토어
+2026-12-29 11:56:04 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:04 [INFO] smart-planner\src\marketing\infrastructure\langgraph\supervisor.py (supervisor.py:34) - [Marketing Supervisor] 팀장 판단: next_worker=trend_researcher (이유: 현재까지 진행된 작업이 없으므로 성수동 팝업 콘셉트에 맞는 성수 트렌드 분석을 먼저 진행해야 합니다.)
+2026-12-29 11:56:08 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:08 [INFO] smart-planner\src\marketing\infrastructure\langgraph\workers.py (workers.py:33) - [Worker: Trend Researcher] 트렌드 분석 완료: ### 성수동 2030 F&B·굿즈 트렌드 2가지
+
+| 트렌드 | 성수동에서 주목받는 이유...
+2026-12-29 11:56:09 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:09 [INFO] smart-planner\src\marketing\infrastructure\langgraph\supervisor.py (supervisor.py:34) - [Marketing Supervisor] 팀장 판단: next_worker=copywriter (이유: 성수동 트렌드 분석이 완료되어 있고, 현재 이력에는 바이럴 카피 기획 및 인스타 카피·슬로건이 없습니다. 트렌드 분석의 핵심 방향을 반영해 카피 작성을 진행하도록 copywriter에게 지시합니다.)
+2026-12-29 11:56:14 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:14 [INFO] smart-planner\src\marketing\infrastructure\langgraph\workers.py (workers.py:54) - [Worker: Copywriter] 바이럴 카피 작성 완료: ### 1. 릴스·쇼츠 후킹 썸네일 카피
+1. **달고나가 딸기 크림을 만나면?**
+2. ...
+2026-12-29 11:56:16 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:16 [INFO] smart-planner\src\marketing\infrastructure\langgraph\supervisor.py (supervisor.py:34) - [Marketing Supervisor] 팀장 판단: next_worker=FINISH (이유: 성수동 트렌드 분석이 완료되었고, 릴스·쇼츠 후킹 카피와 메인 슬로건, 방문 인증샷 해시태그까지 준비되어 기획 산출물이 모두 갖춰졌습니다.)
+2026-12-29 11:56:16 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/marketing/campaigns HTTP/1.1" 201
+2026-12-29 11:56:16 [INFO] smart-planner\src\business\application\service.py (service.py:11) - [Application] 성수 팝업 신사업 프로젝트 시작: project_id=live-biz-001
+2026-12-29 11:56:17 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:17 [INFO] smart-planner\src\business\infrastructure\langgraph\headquarter_supervisor.py (headquarter_supervisor.py:29) - [Top Headquarter] 본부장 지시: fnb_product_team (근거: 현재 F&B 상품 스펙 보고서가 미수립 상태이므로, 성수동 2030 타깃 시그니처 디저트의 상품 기획과 스펙 수립을 F&B 상품팀에 위임합니다.)
+2026-12-29 11:56:17 [INFO] smart-planner\src\business\infrastructure\langgraph\workflow.py (workflow.py:15) - [Hierarchy] 총괄 본부장 -> F&B 상품기획팀 서브그래프로 작업 위임
+2026-12-29 11:56:25 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:25 [INFO] smart-planner\src\business\infrastructure\langgraph\subgraphs\fnb_team.py (fnb_team.py:37) - [Sub-Team: F&B Product] 메뉴 기획 및 원가 산정 완료: ## 시그니처 디저트: **〈크랙! 성수 유리정원〉**
+
+**콘셉트**  
+투명한 ‘유리’...
+2026-12-29 11:56:25 [INFO] smart-planner\src\business\infrastructure\langgraph\workflow.py (workflow.py:25) - [Hierarchy] F&B 상품기획팀 -> 총괄 본부장 복귀 (recipe_and_costing -> final_launch_spec)
+2026-12-29 11:56:26 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-29 11:56:26 [INFO] smart-planner\src\business\infrastructure\langgraph\headquarter_supervisor.py (headquarter_supervisor.py:29) - [Top Headquarter] 본부장 지시: FINISH (근거: F&B 상품 스펙 보고서가 승인 완료되어 최종 스펙이 확정되었습니다.)
+2026-12-29 11:56:26 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:65090 - "POST /v1/business/projects HTTP/1.1" 201
+2026-12-29 11:56:26 [INFO] uvicorn.error (server.py:286) - Shutting down
+2026-12-29 11:56:26 [INFO] uvicorn.error (on.py:67) - Waiting for application shutdown.
+2026-12-29 11:56:26 [INFO] main (main.py:18) - 애플리케이션 종료: 리소스 해제...
+2026-12-29 11:56:26 [INFO] uvicorn.error (on.py:76) - Application shutdown complete.
+2026-12-29 11:56:26 [INFO] uvicorn.error (server.py:114) - Finished server process [42668]

@@ -1,0 +1,15 @@
+$ uv run python -m unittest discover -s tests -t . -v
+test_budget (tests.test_tools.ToolTests.test_budget) ... Executing <Task finished name='Task-4' coro=<ClientToolsMixin.call_tool_mcp.<locals>._retry() done, defined at CH5\mcp-server\.venv\Lib\site-packages\fastmcp\client\mixins\tools.py:206> result=CallToolResul...pe='complete') created at %APPDATA%\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\tasks.py:410> took 0.380 seconds
+ok
+test_slack_exception_hides_url (tests.test_tools.ToolTests.test_slack_exception_hides_url) ... ok
+test_slack_ok_payload (tests.test_tools.ToolTests.test_slack_ok_payload) ... ok
+test_slack_unset (tests.test_tools.ToolTests.test_slack_unset) ... ok
+test_tools_list (tests.test_tools.ToolTests.test_tools_list) ... ok
+test_weather_http_error (tests.test_tools.ToolTests.test_weather_http_error) ... ok
+test_weather_no_result (tests.test_tools.ToolTests.test_weather_no_result) ... ok
+test_weather_ok (tests.test_tools.ToolTests.test_weather_ok) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.125s
+
+OK

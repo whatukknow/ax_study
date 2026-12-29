@@ -1,0 +1,24 @@
+# 2026-12-29 12:14 docker compose PostgreSQL(planner_db)에 남은 체크포인트. 'persistence' 두 호출은 앱 프로세스를 재시작해 이어서 실행.
+                 List of relations
+ Schema |         Name          | Type  |  Owner   
+--------+-----------------------+-------+----------
+ public | checkpoint_blobs      | table | postgres
+ public | checkpoint_migrations | table | postgres
+ public | checkpoint_writes     | table | postgres
+ public | checkpoints           | table | postgres
+(4 rows)
+
+   thread_id    | checkpoints 
+----------------+-------------
+ pg-persist-001 |           8
+(1 row)
+
+# 아래는 전체 흐름 실행(기본 DB가 postgres였을 때)의 체크포인트
+      thread_id       | checkpoints 
+----------------------+-------------
+ business:pg-biz-001  |           8
+ marketing:pg-mkt-001 |           7
+ pg-persist-001       |           8
+ pg-trip-001          |          20
+(4 rows)
+

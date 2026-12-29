@@ -1,0 +1,19 @@
+# CH4의 compose도 호스트 5432를 사용합니다. 두 DB를 동시에 띄우지 마세요("port is already allocated").
+# 동시에 필요하면 PLANNER_DB_PORT=5434 처럼 바꾸고 DATABASE_URL의 포트도 함께 수정합니다.
+# (5433은 Langfuse 로컬 설치용으로 남겨 둡니다.)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: planner_db
+    ports: ["127.0.0.1:${PLANNER_DB_PORT:-5432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d planner_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:

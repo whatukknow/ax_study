@@ -1,0 +1,38 @@
+# Real run (real gpt-6-luna calls, real MCP SSE server on 8001, real FastAPI app on 8000).
+# NOTE: Checkpointer is the real AsyncPostgresSaver on PostgreSQL (docker compose, pgvector/pg16).
+# NOTE: The MCP server used the real SLACK_WEBHOOK_URL (cards were sent) and Langfuse Cloud tracing was on.
+# NOTE: Slack button clicks are mock payloads posted to /v1/slack/interactions.
+
+2026-12-29 12:14:26 [INFO] uvicorn.error (server.py:104) - Started server process [44884]
+2026-12-29 12:14:26 [INFO] uvicorn.error (on.py:48) - Waiting for application startup.
+2026-12-29 12:14:26 [INFO] main (main.py:15) - 애플리케이션 시작: 전역 인프라 및 체크포인터 초기화...
+2026-12-29 12:14:26 [INFO] smart-planner\src\shared\infra\database.py (database.py:16) - [DB] 전역 PostgreSQL 풀 초기화 시작
+2026-12-29 12:14:28 [INFO] smart-planner\src\shared\infra\database.py (database.py:29) - [DB] PostgresSaver 테이블 마이그레이션 완료
+2026-12-29 12:14:28 [INFO] uvicorn.error (on.py:62) - Application startup complete.
+2026-12-29 12:14:28 [INFO] uvicorn.error (server.py:235) - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-29 12:14:30 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 12:14:31 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 12:14:31 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=a728762950f546caa8be9e18c0baecea "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:31 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=a728762950f546caa8be9e18c0baecea "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:31 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=a728762950f546caa8be9e18c0baecea "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:34 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=a728762950f546caa8be9e18c0baecea "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:36 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 12:14:36 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 12:14:36 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=2911ffd43c6049c98209d796a3171ac3 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:36 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=2911ffd43c6049c98209d796a3171ac3 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:36 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=2911ffd43c6049c98209d796a3171ac3 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:36 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=2911ffd43c6049c98209d796a3171ac3 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:39 [INFO] httpx2 (_client.py:1094) - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-29 12:14:39 [INFO] smart-planner\src\planner\infrastructure\slack\slack_sse_adapter.py (slack_sse_adapter.py:24) - [Slack Remote Adapter] 공용 MCP 서버로 알림 전송 위임: thread=pg-persist-001
+2026-12-29 12:14:39 [INFO] httpx2 (_client.py:1935) - HTTP Request: GET http://localhost:8001/sse "HTTP/1.1 200 OK"
+2026-12-29 12:14:39 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=e94b3da984b94968bb5d2016fb76b7c7 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:39 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=e94b3da984b94968bb5d2016fb76b7c7 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:39 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=e94b3da984b94968bb5d2016fb76b7c7 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:40 [INFO] httpx2 (_client.py:1935) - HTTP Request: POST http://localhost:8001/messages/?session_id=e94b3da984b94968bb5d2016fb76b7c7 "HTTP/1.1 202 Accepted"
+2026-12-29 12:14:40 [INFO] uvicorn.access (h11_impl.py:494) - 127.0.0.1:55930 - "POST /v1/planner/plans HTTP/1.1" 201
+2026-12-29 12:14:40 [INFO] uvicorn.error (server.py:286) - Shutting down
+2026-12-29 12:14:40 [INFO] uvicorn.error (on.py:67) - Waiting for application shutdown.
+2026-12-29 12:14:40 [INFO] main (main.py:18) - 애플리케이션 종료: 리소스 해제...
+2026-12-29 12:14:40 [INFO] smart-planner\src\shared\infra\database.py (database.py:34) - [DB] 전역 PostgreSQL 풀 종료 완료
+2026-12-29 12:14:40 [INFO] uvicorn.error (on.py:76) - Application shutdown complete.
+2026-12-29 12:14:40 [INFO] uvicorn.error (server.py:114) - Finished server process [44884]

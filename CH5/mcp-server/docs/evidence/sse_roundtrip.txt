@@ -1,0 +1,41 @@
+$ uv run python <round-trip client>   (server started with SLACK_WEBHOOK_URL empty)
+=== 1. raw JSON-RPC 2.0 over SSE ===
+GET /sse -> 200
+event: endpoint
+data: /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+
+>>> POST /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "PostmanClient", "version": "1.0.0"}}}
+<<< HTTP 202
+SSE: {"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2024-11-05", "capabilities": {"logging": {}, "prompts": {"listChanged": true}, "resources": {"subscribe": false, "listChanged": true}, "tools": {"listChanged": true}, "extensions": {"io.modelcontextprotocol/ui": {}}}, "serverInfo": {"name": "CommonMCPServer", "version": "4.2.12"}}}
+
+>>> POST /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+{"jsonrpc": "2.0", "method": "notifications/initialized"}
+<<< HTTP 202
+
+>>> POST /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+{"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
+<<< HTTP 202
+SSE: {"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"_meta": {"fastmcp": {"tags": []}}, "description": "항목별 비용 목록을 정산하여 총 지출, 잔여 예산 및 초과 여부를 계산합니다.", "inputSchema": {"properties": {"expenses": {"items": {"additionalProperties": true, "type": "object"}, "type": "array"}, "limit": {"type": "number"}}, "required": ["expenses", "limit"], "type": "object", "additionalProperties": false}, "name": "evaluate_budget", "outputSchema": {"type": "object", "additionalProperties": true}, "title": "Evaluate Budget"}, {"_meta": {"fastmcp": {"tags": []}}, "description": "도시명을 받아 실시간 기상 데이터를 조회하고 강수 확률(%) 및 우천 여부를 반환합니다.", "inputSchema": {"properties": {"city": {"type": "string"}}, "required": ["city"], "type": "object", "additionalProperties": false}, "name": "get_weather", "outputSchema": {"type": "object", "additionalProperties": true}, "title": "Get Weather"}, {"_meta": {"fastmcp": {"tags": []}}, "description": "인간 승인(HITL)이 필요한 워크플로우를 위해 Slack으로 인터랙티브 Block Kit 카드를 발송합니다.", "inputSchema": {"properties": {"task_title": {"type": "string"}, "thread_id": {"type": "string"}, "metadata_fields": {"additionalProperties": {"type": "string"}, "type": "object"}, "summary_text": {"type": "string"}, "webhook_url": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": null}}, "required": ["task_title", "thread_id", "metadata_fields", "summary_text"], "type": "object", "additionalProperties": false}, "name": "send_slack_approval", "outputSchema": {"type": "object", "additionalProperties": true}, "title": "Send Slack Approval"}]}}
+
+>>> POST /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "evaluate_budget", "arguments": {"expenses": [{"name": "호텔", "cost": 120000}, {"name": "식비", "cost": 60000}], "limit": 150000}}}
+<<< HTTP 202
+SSE: {"jsonrpc": "2.0", "id": 3, "result": {"content": [{"text": "{\"total_cost\":180000,\"max_budget\":150000.0,\"remaining_budget\":-30000.0,\"is_exceeded\":true,\"item_count\":2}", "type": "text"}], "isError": false, "structuredContent": {"total_cost": 180000, "max_budget": 150000.0, "remaining_budget": -30000.0, "is_exceeded": true, "item_count": 2}}}
+
+>>> POST /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "get_weather", "arguments": {"city": "Gangneung"}}}
+<<< HTTP 202
+SSE: {"jsonrpc": "2.0", "id": 4, "result": {"content": [{"text": "{\"city\":\"강릉시\",\"condition\":\"CLEAR\",\"rain_probability\":0.0,\"is_rainy\":false}", "type": "text"}], "isError": false, "structuredContent": {"city": "강릉시", "condition": "CLEAR", "rain_probability": 0.0, "is_rainy": false}}}
+
+>>> POST /messages/?session_id=ea56d93bb5e6472b8820e49bda3e9484
+{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "send_slack_approval", "arguments": {"task_title": "Postman HITL 연동 테스트", "thread_id": "test_session_postman_001", "metadata_fields": {"목적지": "강릉", "예산 한도": "250,000원"}, "summary_text": "Postman에서 직접 호출한 슬랙 승인 요청 테스트 카드입니다."}}}
+<<< HTTP 202
+SSE: {"jsonrpc": "2.0", "id": 5, "result": {"content": [{"text": "{\"success\":false,\"message\":\"SLACK_WEBHOOK_URL이 설정되지 않았습니다.\"}", "type": "text"}], "isError": false, "structuredContent": {"success": false, "message": "SLACK_WEBHOOK_URL이 설정되지 않았습니다."}}}
+
+=== 2. mcp SDK sse_client + ClientSession ===
+initialize: OK
+tools/list: ['evaluate_budget', 'get_weather', 'send_slack_approval']
+tools/call evaluate_budget: {"total_cost":180000,"max_budget":150000.0,"remaining_budget":-30000.0,"is_exceeded":true,"item_count":2}
+tools/call get_weather: {"city":"강릉시","condition":"CLEAR","rain_probability":0.0,"is_rainy":false}
+tools/call send_slack_approval: {"success":false,"message":"SLACK_WEBHOOK_URL이 설정되지 않았습니다."}
