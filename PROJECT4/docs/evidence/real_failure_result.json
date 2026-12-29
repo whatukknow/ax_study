@@ -1,0 +1,426 @@
+{
+  "run_id": "run-a9f9e585788f42d3",
+  "event_key": "briefing:2026-12-29:fail1",
+  "date": "2026-12-29",
+  "status": "COMPENSATED",
+  "briefing": {
+    "date": "2026-12-29",
+    "items": [
+      {
+        "category": "LISTED",
+        "sector": "통신",
+        "headline": "통신 3사, 해돋이 인파 대비해 AI 활용",
+        "summary": "[제목만 확인] 통신 3사, 해돋이 인파 대비해 AI 활용",
+        "market_note": "통신망 운영 효율과 서비스 품질은 기업 경쟁력 평가에 영향을 줄 수 있지만, 이번 조치의 비용이나 실적 효과는 제목만으로 알 수 없다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298012i"
+        ],
+        "article_ids": [
+          "7ad616ba53867ec5"
+        ],
+        "watch_hits": [
+          "AI"
+        ]
+      },
+      {
+        "category": "LISTED",
+        "sector": "전자·취업 지원",
+        "headline": "삼성의 월 100만원 지원 프로그램으로 1만명 취업",
+        "summary": "[제목만 확인] 삼성의 월 100만원 지원 프로그램으로 1만명 취업",
+        "market_note": "지원 규모와 취업 성과가 사업 비용이나 기업 평판에 대한 평가로 이어질 수 있지만, 주가 영향은 실적과 시장 여건에 따라 달라질 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298422g"
+        ],
+        "article_ids": [
+          "5636b3a3beb7f415"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "바이오·제약",
+        "headline": "알테오젠 대표, 내년에도 기술이전 계약 추진 계획 밝혀",
+        "summary": "[제목만 확인] 알테오젠 대표, 내년에도 기술이전 계약 추진 계획 밝혀",
+        "market_note": "계약 추진 및 상업화 계획은 투자자의 기대에 영향을 줄 수 있지만, 실제 계약 성사와 제품 출시 여부를 지켜볼 필요가 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298340i"
+        ],
+        "article_ids": [
+          "2735037cedac1440"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "항공우주",
+        "headline": "한화에어로 독자 발사체에 페리지 메탄엔진 탑재…2029년 우주수송 목표",
+        "summary": "[제목만 확인] 한화에어로 독자 발사체에 페리지 메탄엔진 탑재…2029년 우주수송 목표",
+        "market_note": "우주사업 진전은 관련 기업의 장기 사업 기대에 영향을 줄 수 있지만, 개발 일정과 사업화 성과를 확인할 필요가 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612299009i"
+        ],
+        "article_ids": [
+          "f57924a19f1984aa"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "주식시장",
+        "headline": "배당락에도 코스피 1.9% 반등…HD현대에너지솔루션 27% 상승",
+        "summary": "[제목만 확인] 배당락에도 코스피 1.9% 반등…HD현대에너지솔루션 27% 상승",
+        "market_note": "지수와 개별 종목의 하루 움직임은 시장 심리와 수급을 보여줄 수 있지만, 단기 등락만으로 이후 방향을 판단하기는 어렵다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298897i"
+        ],
+        "article_ids": [
+          "2d21d664a2041df4"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "식품",
+        "headline": "오뚜기 사위 김재우, 한 달 새 오뚜기 주식 1만주 매입",
+        "summary": "[제목만 확인] 오뚜기 사위 김재우, 한 달 새 오뚜기 주식 1만주 매입",
+        "market_note": "내부 관계자의 주식 매입은 투자자 심리에 영향을 줄 수 있지만, 거래 동기나 향후 주가를 단정할 수는 없다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298450g"
+        ],
+        "article_ids": [
+          "a959ad6c99e4b69c"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "금융·핀테크",
+        "headline": "신한금융 ‘슈퍼SOL’ 이용자 1300만명 돌파",
+        "summary": "[제목만 확인] 신한금융 ‘슈퍼SOL’ 이용자 1300만명 돌파",
+        "market_note": "이용자 확대가 금융 플랫폼 성장 기대에 영향을 줄 수 있으나, 실적 기여 여부는 별도 확인이 필요하다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298758i"
+        ],
+        "article_ids": [
+          "0503c13d374f0c25"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "바이오·제약",
+        "headline": "셀트리온, 자가면역질환 신약 임상 1상 IND 제출",
+        "summary": "[제목만 확인] 셀트리온, 자가면역질환 신약 임상 1상 IND 제출",
+        "market_note": "임상 진전은 신약 개발 기대에 영향을 줄 수 있으나, 임상 결과와 이후 절차에 따라 불확실성이 크다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612297766i"
+        ],
+        "article_ids": [
+          "ecff16a641213011"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "투자자금 흐름",
+        "headline": "반도체 ETF에서 빠져나온 개인 자금이 다른 투자처로 이동",
+        "summary": "[제목만 확인] 반도체 ETF에서 빠져나온 개인 자금이 다른 투자처로 이동",
+        "market_note": "ETF 자금 이동은 관련 종목 수급에 영향을 줄 수 있지만, 제목만으로 방향이나 규모를 판단하기 어렵다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298851i"
+        ],
+        "article_ids": [
+          "9a2940c91a4d9f41"
+        ],
+        "watch_hits": [
+          "반도체"
+        ]
+      },
+      {
+        "category": "MACRO",
+        "sector": "통화정책",
+        "headline": "한국은행 금융통화위원회 2026년 제24차 의사록 공개",
+        "summary": "한국은행이 2026년 12월 10일 열린 금융통화위원회 제24차 의사록을 공개했다.",
+        "market_note": "의사록의 정책 논의가 시장 예상과 다르게 해석되면 금리와 환율 변동성이 커질 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/P0000559/view.do?nttId=11068166&menuNo=200690"
+        ],
+        "article_ids": [
+          "24a251c29c0c7e44"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "금리",
+        "headline": "2026년 11월 예금·대출 금리 모두 상승",
+        "summary": "11월 예금은행 신규취급액 기준 저축성수신금리는 3.73%로 전월보다 0.11%포인트, 대출금리는 4.83%로 0.19%포인트 상승했다. 잔액 기준 총수신금리는 2.45%, 총대출금리는 4.66%로 각각 전월 말보다 올랐다.",
+        "market_note": "예금·대출 금리 상승은 가계와 기업의 이자 부담을 높일 수 있고, 시장 금리와 소비·투자 여건에 영향을 줄 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068264&menuNo=200690"
+        ],
+        "article_ids": [
+          "c4b2dc46c81d96d7"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "경기·심리",
+        "headline": "12월 제조업·비제조업 기업심리지수와 경제심리지수 하락",
+        "summary": "12월 기업심리지수는 제조업이 100.8, 비제조업이 100.6으로 전월보다 각각 4.0포인트, 1.9포인트 하락했다. 경제심리지수는 97.7로 2.2포인트 내렸다.",
+        "market_note": "심리지수 하락이 이어지면 경기 둔화 우려와 금리 인하 기대가 커질 수 있지만, 실제 시장 반응은 다른 경제지표와 정책 전망에도 좌우된다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068254&menuNo=200690"
+        ],
+        "article_ids": [
+          "0c6cf19aca75fddf"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "외환시장",
+        "headline": "외환당국·국민연금, 650억달러 한도 외환스왑 2027년 말까지 연장 합의",
+        "summary": "외환당국과 국민연금이 650억달러 한도의 외환스왑 거래를 2027년 말까지 연장하기로 합의했다.",
+        "market_note": "외환스왑 연장은 외환 수급과 환율 변동성에 영향을 줄 수 있으며, 실제 효과는 외화 수요와 시장 여건에 따라 달라질 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11068208&menuNo=200690"
+        ],
+        "article_ids": [
+          "54df767fb3ecf0bb"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "외환시장",
+        "headline": "11월 거주자 외화예금 1579억7000만달러…전월보다 9억4000만달러 증가",
+        "summary": "2026년 11월 말 거주자 외화예금은 1579억7000만달러로 전월 말보다 9억4000만달러 증가했다.",
+        "market_note": "외화예금 증감은 외화 보유 수요와 환율 흐름을 살필 때 참고할 수 있지만, 환율 방향을 단독으로 결정하지는 않는다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11068095&menuNo=200690"
+        ],
+        "article_ids": [
+          "d6f5fe82bfa78784"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "세금·재정",
+        "headline": "연봉 8500만원 직장인 세금 55만원 감소…세제 개편 보도",
+        "summary": "[제목만 확인] 연봉 8500만원 직장인 세금 55만원 감소…세제 개편 보도",
+        "market_note": "세금 부담 변화는 가계의 가처분소득과 소비 여력에 영향을 줄 수 있으며, 정책의 적용 범위와 시행 시점을 확인해야 한다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/2026122989567"
+        ],
+        "article_ids": [
+          "a5569d0bb3ea5b1a"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "세금·물가",
+        "headline": "소비세율 8%에서 1%로 인하에도 카레값 상승",
+        "summary": "[제목만 확인] 소비세율 8%에서 1%로 인하에도 카레값 상승",
+        "market_note": "세율 인하와 소비자 가격이 다르게 움직이면 물가 체감과 정책 효과에 대한 평가에 영향을 줄 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298203i"
+        ],
+        "article_ids": [
+          "3d8ddfd765e8e7bd"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "바이오·제약",
+        "headline": "큐로셀 CAR-T 치료제, 국내 환자 첫 투약 시작",
+        "summary": "[제목만 확인] 큐로셀 CAR-T 치료제, 국내 환자 첫 투약 시작",
+        "market_note": "임상·치료제 진행 소식은 기업의 사업 전망 평가에 영향을 줄 수 있으나, 상업화와 실적 기여 여부는 별도로 확인할 필요가 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298561i"
+        ],
+        "article_ids": [
+          "567c55cbec69b33e"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "금융투자",
+        "headline": "금융투자협회, 김승호 현대인베운용 대표를 비상근부회장으로 선임",
+        "summary": "[제목만 확인] 금융투자협회, 김승호 현대인베운용 대표를 비상근부회장으로 선임",
+        "market_note": "협회 인선은 업계의 제도·정책 논의에 영향을 줄 수 있지만, 금리나 주가에 미치는 효과는 제한적일 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/2026122989726"
+        ],
+        "article_ids": [
+          "aaa30527d49cfdb8"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "인공지능 소프트웨어",
+        "headline": "클로드의 컴퓨터 화면 접근 기능, 논란 뒤 삭제",
+        "summary": "[제목만 확인] 클로드의 컴퓨터 화면 접근 기능, 논란 뒤 삭제",
+        "market_note": "제품 기능 변경은 이용자 신뢰와 서비스 경쟁력 평가에 영향을 줄 수 있으나, 기업 가치나 시장 반응은 추가 정보에 따라 달라질 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298201i"
+        ],
+        "article_ids": [
+          "6f4ab67258ae1fa7"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "전자상거래·결제",
+        "headline": "쿠팡, 오프라인 결제 진출…편의점서 로켓페이 사용",
+        "summary": "[제목만 확인] 쿠팡, 오프라인 결제 진출…편의점서 로켓페이 사용",
+        "market_note": "결제 사용처 확대는 서비스 이용과 사업 경쟁력 평가에 영향을 줄 수 있지만, 수익성 개선 여부는 별도로 살펴야 한다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298795g"
+        ],
+        "article_ids": [
+          "0d07b8087e281b1c"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "바이오·제약",
+        "headline": "지아이이노베이션, 차세대 알레르기 신약 개발 도전",
+        "summary": "[제목만 확인] 지아이이노베이션, 차세대 알레르기 신약 개발 도전",
+        "market_note": "신약 개발 계획은 기업의 장기 기대에 영향을 줄 수 있지만, 임상 결과와 개발 진척을 확인해야 한다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612297982i"
+        ],
+        "article_ids": [
+          "38059c605e434638"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "바이오·의료기기",
+        "headline": "아리바이오랩·라메디텍, 바늘 없는 레이저 백신 개발 MOU",
+        "summary": "[제목만 확인] 아리바이오랩·라메디텍, 바늘 없는 레이저 백신 개발 MOU",
+        "market_note": "개발 협약은 사업 기대에 영향을 줄 수 있지만, 실제 제품화나 사업 성과는 향후 진행 상황에 달려 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612297788i"
+        ],
+        "article_ids": [
+          "b2bc37e2ecc59dfc"
+        ],
+        "watch_hits": []
+      }
+    ],
+    "collected": 435,
+    "dropped": {
+      "중복 URL": 1,
+      "기간 밖": 229,
+      "후보 한도 초과": 145,
+      "LLM 제외: 의견": 5,
+      "LLM 제외: 금융 무관": 16,
+      "LLM 제외: 사실 아님": 3,
+      "LLM 제외: 광고성": 3,
+      "분류별 한도 초과": 11
+    },
+    "source_errors": []
+  },
+  "plan": [
+    {
+      "order": 1,
+      "tool": "sheets",
+      "target": "Google Sheets <SHEET_ID> / 탭 ledger",
+      "action": "원장에 브리핑 22건 기록"
+    },
+    {
+      "order": 2,
+      "tool": "notion",
+      "target": "Notion 상위 페이지 <NOTION_ID>",
+      "action": "보고서 페이지 1개 생성"
+    },
+    {
+      "order": 3,
+      "tool": "slack",
+      "target": "Slack 채널 <SLACK_CHANNEL_ID>",
+      "action": "채널에 요약 메시지 1건 게시"
+    }
+  ],
+  "risks": [
+    "Slack 게시는 삭제해도 이미 읽은 사람에게는 되돌릴 수 없어 마지막에 실행합니다.",
+    "요약은 LLM이 작성했으므로 원문 링크를 확인하세요. 매매 추천이 아닙니다.",
+    "매체 1곳만 확인된 항목이 17건 있습니다."
+  ],
+  "approval": {
+    "action": "APPROVE",
+    "approver_id": "student",
+    "comment": "사용자 지시로 Claude가 승인 요청 전송"
+  },
+  "completed": [
+    "sheets",
+    "notion"
+  ],
+  "refs": {
+    "sheets": {
+      "id": "run-a9f9e585788f42d3",
+      "url": "https://docs.google.com/spreadsheets/d/<SHEET_ID>"
+    },
+    "notion": {
+      "id": "<NOTION_ID>",
+      "url": "<NOTION_PAGE_URL>"
+    }
+  },
+  "errors": [
+    "slack 실행 실패: ToolError: [FAULT 주입] slack 실행 실패"
+  ],
+  "retries": {
+    "sheets": 0,
+    "notion": 0,
+    "slack": 0
+  },
+  "compensation": [
+    {
+      "tool": "notion",
+      "id": "<NOTION_ID>",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "tool": "sheets",
+      "id": "run-a9f9e585788f42d3",
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "manual": null,
+  "created_at": "2026-12-29T17:50:30+09:00",
+  "duplicate": false
+}

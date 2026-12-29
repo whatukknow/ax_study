@@ -1,0 +1,26 @@
+# 에이전트 연기 시험 (팀원 재현 아님, 실제 Sheets/Notion/Slack/LLM 아님)
+# 날짜: 2026-12-29 / 실제 FastAPI 앱 + 실제 PostgreSQL(로컬 pgvector:pg16, 127.0.0.1:5434) + 가짜 수집기·가짜 도구
+# 서버는 8765 포트. 'restarting'은 서버 프로세스를 강제 종료하고 다시 켠 것이다.
+# 가짜 도구의 객체는 메모리에 있어 재시작하면 사라진다. 재시작은 외부 쓰기 전(승인 대기)에만 했다.
+# 감사로그 원본: smoke_audit.jsonl (첫 구간 A의 503 확인은 승인 토큰 없이 켠 실제 앱)
+
+[16:16:00] == A. README 4-3 command shape, no .env (real app, memory saver)
+[16:16:02] GET /review -> 200
+[16:16:02] POST /v1/runs without APPROVER_TOKEN configured -> 503
+[16:16:04] == B. scheduled trigger at 16:17 (local KST PC time), real PostgreSQL, fake tools
+[16:17:02] scheduled run run-53b815c8310e458a -> 200 WAITING_APPROVAL briefing:2026-12-29
+[16:17:02] approval without token -> 401
+[16:17:04] == server killed while WAITING_APPROVAL, restarting
+[16:17:11] after restart -> WAITING_APPROVAL
+[16:17:11] approve -> 200 SUCCEEDED completed= ['sheets', 'notion', 'slack']
+[16:17:11] same approval again -> 200 duplicate= True
+[16:17:11] opposite decision -> 409
+[16:17:11] same date trigger again -> 200 duplicate= True same run_id= True
+[16:17:11] reject -> run-9cd7e6f4a63e400b REJECTED completed= []
+[16:17:19] demo2 run-38102742823e4ad1 -> WAITING_APPROVAL
+[16:17:27] restart with FAULT=slack_fail, approve -> COMPENSATED compensation= [('notion', True), ('sheets', True)]
+[16:17:35] t8 run-348e24cb212b49e1 -> WAITING_APPROVAL
+[16:17:43] restart with FAULT=slack_fail,sheets_compensate_fail, approve -> MANUAL_REQUIRED compensation= [('notion', True), ('sheets', False)]
+[16:17:43] manual leftovers: ['sheets']
+[16:17:43] instruction: Google Sheets 원장 탭에서 run_id(run-348e24cb212b49e1) 행을 찾아 C열(status)을 CANCELLED로 바꾸세요(행은 지우지 않습니다).
+[16:17:45] done

@@ -1,0 +1,340 @@
+{
+  "run_id": "run-bd65ddef2dc24b7c",
+  "event_key": "briefing:2026-12-29:test1",
+  "date": "2026-12-29",
+  "status": "SUCCEEDED",
+  "briefing": {
+    "date": "2026-12-29",
+    "items": [
+      {
+        "category": "LISTED",
+        "sector": "통신",
+        "headline": "통신 3사, 해돋이 인파 대비해 AI 투입",
+        "summary": "[제목만 확인] 통신 3사, 해돋이 인파 대비해 AI 투입",
+        "market_note": "통신망 운영과 서비스 안정성 관련 소식은 기업 경쟁력에 대한 평가에 영향을 줄 수 있으나, 실적 영향은 별도로 확인할 필요가 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298012i"
+        ],
+        "article_ids": [
+          "7ad616ba53867ec5"
+        ],
+        "watch_hits": [
+          "AI"
+        ]
+      },
+      {
+        "category": "LISTED",
+        "sector": "자산운용",
+        "headline": "반도체 ETF에 개인 투자자 자금 5조5000억원 몰려",
+        "summary": "[제목만 확인] 반도체 ETF에 개인 투자자 자금 5조5000억원 몰려",
+        "market_note": "ETF 자금 유입이 이어지는 경우 관련 종목 수급에 영향을 줄 수 있지만, 흐름이 바뀌면 변동성이 커질 수도 있습니다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298851i"
+        ],
+        "article_ids": [
+          "9a2940c91a4d9f41"
+        ],
+        "watch_hits": [
+          "반도체"
+        ]
+      },
+      {
+        "category": "LISTED",
+        "sector": "전자·IT",
+        "headline": "삼성의 취업 지원에 1만 명 취업",
+        "summary": "[제목만 확인] 삼성의 취업 지원에 1만 명 취업",
+        "market_note": "취업 지원과 고용 관련 소식은 기업의 사회적 역할이나 인력 수요에 대한 관심을 높일 수 있지만, 주가 영향은 다른 실적·시장 요인과 함께 살펴볼 필요가 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298422g"
+        ],
+        "article_ids": [
+          "5636b3a3beb7f415"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "바이오·제약",
+        "headline": "큐로셀 CAR-T 치료제, 국내 환자 첫 투약 시작",
+        "summary": "[제목만 확인] 큐로셀 CAR-T 치료제, 국내 환자 첫 투약 시작",
+        "market_note": "임상·치료제 개발 관련 소식은 기업의 사업 기대에 영향을 줄 수 있지만, 개발 단계와 상업화 가능성을 구분해 볼 필요가 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298561i"
+        ],
+        "article_ids": [
+          "567c55cbec69b33e"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "바이오·제약",
+        "headline": "알테오젠 대표, 내년에도 기술이전 계약 추진 계획 밝혀",
+        "summary": "[제목만 확인] 알테오젠 대표, 내년에도 기술이전 계약 추진 계획 밝혀",
+        "market_note": "기술이전 추진과 상업화 목표는 기업의 기대에 영향을 줄 수 있으나, 계획의 실현 여부와 시점은 불확실할 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298340i"
+        ],
+        "article_ids": [
+          "2735037cedac1440"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "항공우주·방산",
+        "headline": "한화에어로, 페리지 메탄엔진 탑재 독자 발사체로 2029년 우주수송 목표",
+        "summary": "[제목만 확인] 한화에어로, 페리지 메탄엔진 탑재 독자 발사체로 2029년 우주수송 목표",
+        "market_note": "우주 사업 관련 계획은 성장 기대에 영향을 줄 수 있지만, 사업 일정과 실행 여부에 따라 시장 반응은 달라질 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612299009i"
+        ],
+        "article_ids": [
+          "f57924a19f1984aa"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "주식시장",
+        "headline": "배당락 이후 성장주 강세…고배당주와 한 달 수익률 격차 12%p",
+        "summary": "[제목만 확인] 배당락 이후 성장주 강세…고배당주와 한 달 수익률 격차 12%p",
+        "market_note": "성장주와 고배당주 간 수익률 차이는 투자 선호와 시장 환경에 따라 달라질 수 있으며, 과거 흐름이 이후 성과를 보장하지는 않는다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298942i"
+        ],
+        "article_ids": [
+          "c83cda53d53b33dc"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "LISTED",
+        "sector": "전자상거래·결제",
+        "headline": "쿠팡, 오프라인 결제 진출…편의점에서 로켓페이 사용",
+        "summary": "[제목만 확인] 쿠팡, 오프라인 결제 진출…편의점에서 로켓페이 사용",
+        "market_note": "결제 서비스 확장은 사업 범위와 경쟁 구도에 영향을 줄 수 있지만, 매출이나 실적 효과는 실제 이용 확산에 달려 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298795g"
+        ],
+        "article_ids": [
+          "0d07b8087e281b1c"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "통화정책",
+        "headline": "한국은행 금융통화위원회 2026년 제24차 의사록 공개",
+        "summary": "한국은행이 2026년 12월 10일 열린 금융통화위원회 제24차 의사록을 공개했다.",
+        "market_note": "의사록의 정책 논의는 향후 금리 기대에 영향을 줄 수 있으며, 금리 전망 변화는 채권·환율 시장의 변동 요인이 될 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/P0000559/view.do?nttId=11068166&menuNo=200690"
+        ],
+        "article_ids": [
+          "24a251c29c0c7e44"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "금리",
+        "headline": "2026년 11월 예금은행 수신·대출 금리 상승",
+        "summary": "2026년 11월 신규취급액 기준 저축성수신금리는 연 3.73%로 전월보다 0.11%p, 대출금리는 연 4.83%로 0.19%p 상승했다. 잔액 기준 총수신금리는 연 2.45%, 총대출금리는 연 4.66%로 각각 전월 말보다 0.09%p, 0.10%p 올랐다.",
+        "market_note": "예금·대출 금리 상승은 가계와 기업의 자금 조달 비용을 높일 수 있고, 시장금리와 채권 가격에도 영향을 줄 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068264&menuNo=200690"
+        ],
+        "article_ids": [
+          "c4b2dc46c81d96d7"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "경기·심리",
+        "headline": "2026년 12월 기업심리지수와 경제심리지수 하락",
+        "summary": "2026년 12월 제조업 기업심리지수는 전월보다 4.0p 하락한 100.8, 비제조업은 1.9p 하락한 100.6을 기록했다. 경제심리지수는 2.2p 하락한 97.7을 나타냈다.",
+        "market_note": "심리지수 하락은 경기 기대를 약화시킬 수 있으며, 금리·환율·주가가 경기 전망에 반응하는 요인이 될 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068254&menuNo=200690"
+        ],
+        "article_ids": [
+          "0c6cf19aca75fddf"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "외환정책",
+        "headline": "외환당국과 국민연금, 650억 달러 한도 외환스왑 연장 합의",
+        "summary": "외환당국과 국민연금이 650억 달러 한도의 외환스왑 거래를 2027년 말까지 연장하기로 합의했다.",
+        "market_note": "외환스왑은 외화 유동성과 환율 수급에 영향을 줄 수 있는 정책 수단이다. 실제 환율 반응은 거래 규모와 시장 여건에 따라 달라질 수 있다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11068208&menuNo=200690"
+        ],
+        "article_ids": [
+          "54df767fb3ecf0bb"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "외환·예금",
+        "headline": "2026년 11월 거주자외화예금 1579억7000만 달러",
+        "summary": "2026년 11월 말 거주자외화예금은 1579억7000만 달러로 전월 말보다 9억4000만 달러 증가했다.",
+        "market_note": "거주자외화예금의 증감은 외화 수요와 자금 흐름을 살펴보는 지표 중 하나이며, 환율은 다른 수급·정책 요인에도 영향을 받는다.",
+        "evidence": "OFFICIAL",
+        "sources": [
+          "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11068095&menuNo=200690"
+        ],
+        "article_ids": [
+          "d6f5fe82bfa78784"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "조세정책",
+        "headline": "연봉 8500만원 직장인의 세금 부담 55만원 감소 전망",
+        "summary": "[제목만 확인] 연봉 8500만원 직장인의 세금 부담 55만원 감소 전망",
+        "market_note": "세금 부담 변화는 가계의 가처분소득과 소비에 영향을 줄 수 있으며, 정책 내용과 적용 범위가 시장 해석에 중요하다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/2026122989567"
+        ],
+        "article_ids": [
+          "a5569d0bb3ea5b1a"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "조세·물가",
+        "headline": "소비세를 8%에서 1%로 낮췄지만 카레값은 상승",
+        "summary": "[제목만 확인] 소비세를 8%에서 1%로 낮췄지만 카레값은 상승",
+        "market_note": "세금 인하와 소비자 가격이 다르게 움직일 수 있음을 보여주는 사례다. 물가 반응은 세금 외 비용과 시장 여건에도 좌우될 수 있다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298203i"
+        ],
+        "article_ids": [
+          "3d8ddfd765e8e7bd"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "MACRO",
+        "sector": "주식시장",
+        "headline": "전쟁에도 오른 코스피…쿠바 공습은 이란 전쟁과 다르다는 분석",
+        "summary": "[제목만 확인] 전쟁에도 오른 코스피…쿠바 공습은 이란 전쟁과 다르다는 분석",
+        "market_note": "지정학적 긴장과 시장의 평가가 엇갈리면 주가 변동성이 커질 수 있습니다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612298601i"
+        ],
+        "article_ids": [
+          "28e3a861b04ebfd6"
+        ],
+        "watch_hits": []
+      },
+      {
+        "category": "UNLISTED",
+        "sector": "바이오·의료기기",
+        "headline": "아리바이오랩·라메디텍, 레이저 기반 무바늘 백신 개발 MOU",
+        "summary": "[제목만 확인] 아리바이오랩·라메디텍, 레이저 기반 무바늘 백신 개발 MOU",
+        "market_note": "개발 협약은 향후 사업 진행 여부가 관건이며, 협약만으로 매출이나 기업가치 변화를 단정할 수 없습니다.",
+        "evidence": "SINGLE",
+        "sources": [
+          "https://www.hankyung.com/article/202612297788i"
+        ],
+        "article_ids": [
+          "b2bc37e2ecc59dfc"
+        ],
+        "watch_hits": []
+      }
+    ],
+    "collected": 435,
+    "dropped": {
+      "중복 URL": 1,
+      "기간 밖": 229,
+      "후보 한도 초과": 145,
+      "LLM 제외: 의견": 4,
+      "LLM 제외: 금융 무관": 17,
+      "LLM 제외: 사실 아님": 3,
+      "LLM 제외: 광고성": 3,
+      "분류별 한도 초과": 16
+    },
+    "source_errors": []
+  },
+  "plan": [
+    {
+      "order": 1,
+      "tool": "sheets",
+      "target": "Google Sheets <SHEET_ID> / 탭 ledger",
+      "action": "원장에 브리핑 17건 기록"
+    },
+    {
+      "order": 2,
+      "tool": "notion",
+      "target": "Notion 상위 페이지 <NOTION_ID>",
+      "action": "보고서 페이지 1개 생성"
+    },
+    {
+      "order": 3,
+      "tool": "slack",
+      "target": "Slack 채널 <SLACK_CHANNEL_ID>",
+      "action": "채널에 요약 메시지 1건 게시"
+    }
+  ],
+  "risks": [
+    "Slack 게시는 삭제해도 이미 읽은 사람에게는 되돌릴 수 없어 마지막에 실행합니다.",
+    "요약은 LLM이 작성했으므로 원문 링크를 확인하세요. 매매 추천이 아닙니다.",
+    "매체 1곳만 확인된 항목이 12건 있습니다."
+  ],
+  "approval": {
+    "action": "APPROVE",
+    "approver_id": "student",
+    "comment": ""
+  },
+  "completed": [
+    "sheets",
+    "notion",
+    "slack"
+  ],
+  "refs": {
+    "sheets": {
+      "id": "run-bd65ddef2dc24b7c",
+      "url": "https://docs.google.com/spreadsheets/d/<SHEET_ID>"
+    },
+    "notion": {
+      "id": "<NOTION_ID>",
+      "url": "<NOTION_PAGE_URL>"
+    },
+    "slack": {
+      "id": "1798534127.296749",
+      "url": ""
+    }
+  },
+  "errors": [],
+  "retries": {
+    "sheets": 0,
+    "notion": 0,
+    "slack": 0
+  },
+  "compensation": [],
+  "manual": null,
+  "created_at": "2026-12-29T17:40:51+09:00"
+}
