@@ -11,8 +11,9 @@ const STATUS = {
   REJECTED: ["거절함", ""], FAILED: ["실패", "bad"], COMPENSATING: ["되돌리는 중", "warn"],
   COMPENSATED: ["되돌림 완료", "warn"], MANUAL_REQUIRED: ["사람 확인 필요", "bad"],
 };
-const STEPS = ["수집·분류", "승인", "게시", "결과 확인"];
-let run = null, section = "ALL", busy = false;
+const PROOF = {OFFICIAL: "공식 발표", MULTI: "복수 매체", SINGLE: "단일 매체"};
+let run = null, only = "", picked = null, busy = false;
+const seen = new Set();
 
 // ---------- 화면 만들기 도우미 ----------
 function el(parent, tag, text, cls) {
@@ -22,18 +23,17 @@ function el(parent, tag, text, cls) {
   parent.appendChild(node);
   return node;
 }
-function badge(parent, status) {
-  const [label, tone] = STATUS[status] || [status, ""];
-  return el(parent, "span", label, "badge " + tone);
+function clear(node) { node.replaceChildren(); return node; }
+function host(url) {
+  try { const u = new URL(url); if (u.protocol === "http:" || u.protocol === "https:") return u.hostname.replace(/^www\./, ""); }
+  catch (error) { /* 주소가 아니면 글자로만 보여 준다 */ }
+  return "";
 }
 function links(parent, urls) {
   const box = el(parent, "div", null, "links");
   (urls || []).forEach((url, i) => {
-    let host = "";
-    try { const u = new URL(url); if (u.protocol === "http:" || u.protocol === "https:") host = u.hostname; }
-    catch (error) { /* 주소가 아니면 글자로만 보여 준다 */ }
-    if (!host) { el(box, "span", url); return; }
-    const a = el(box, "a", `[${i + 1}] ${host.replace(/^www\./, "")}`);
+    if (!host(url)) { el(box, "span", url); return; }
+    const a = el(box, "a", `[${i + 1}] ${host(url)}`);
     a.href = url; a.title = url; a.target = "_blank"; a.rel = "noopener noreferrer";
   });
 }
@@ -41,6 +41,13 @@ function notice(text, tone) {
   $("notice").textContent = text || "";
   $("notice").className = "notice " + (tone || "");
   $("notice").hidden = !text;
+}
+function tab(name) {
+  document.querySelectorAll("#tabs button").forEach(b => {
+    b.classList.toggle("on", b.dataset.tab === name);
+    panel(b.dataset.tab).hidden = b.dataset.tab !== name;
+  });
+  document.querySelector(".panels").scrollTop = 0;
 }
 
 // ---------- 서버 호출 ----------
@@ -76,39 +83,38 @@ function lock() {
 
 async function loadRuns() {
   const rows = await api("/v1/runs");
-  const list = $("runs");
-  list.replaceChildren();
+  const list = clear($("runs"));
   rows.forEach(row => {
-    const button = el(el(list, "li"), "button", null, run && run.run_id === row.run_id ? "on" : "");
-    button.type = "button"; button.dataset.id = row.run_id;
-    badge(button, row.status);
-    el(button, "div", row.event_key.replace("briefing:", ""));
-    el(button, "div", row.created_at.slice(11, 16) + " 생성", "muted");
-    button.onclick = () => work("불러오는 중", () => open(row.run_id));
+    const [label] = STATUS[row.status] || [row.status];
+    const option = el(list, "option",
+      `${row.event_key.replace("briefing:", "")} · ${row.created_at.slice(11, 16)} · ${label}`);
+    option.value = row.run_id;
   });
-  if (!rows.length) el(list, "li", "아직 실행이 없습니다.", "muted");
+  if (!rows.length) el(list, "option", "실행이 없습니다");
+  list.disabled = !rows.length;
+  if (run) list.value = run.run_id;
   return rows;
 }
-async function open(runId) {
-  show(await api("/v1/runs/" + encodeURIComponent(runId)));
-  document.querySelectorAll("#runs button").forEach(b => b.classList.toggle("on", b.dataset.id === runId));
-}
+async function open(runId) { show(await api("/v1/runs/" + encodeURIComponent(runId))); }
 
 // ---------- 그리기 ----------
+const items = () => (run.briefing || {}).items || [];
+
 function show(data) {
-  run = data; section = "ALL"; $("search").value = ""; $("single").checked = false;
-  const briefing = run.briefing || {};
+  if (!run || run.run_id !== data.run_id) { only = ""; picked = null; seen.clear(); $("search").value = ""; $("single").checked = false; }
+  run = data;
   $("detail").hidden = false;
-  $("title").textContent = `${briefing.date || run.event_key.replace("briefing:", "")} 브리핑`;
-  $("meta").textContent = `${run.run_id} · ${run.event_key}`;
+  if ($("runs").querySelector(`option[value="${run.run_id}"]`)) $("runs").value = run.run_id;
   const [label, tone] = STATUS[run.status] || [run.status, ""];
+  $("status").hidden = false;
   $("status").textContent = label;
   $("status").className = "badge " + tone;
-  drawSteps(); drawAlerts(); drawStats(briefing); drawChips(briefing); drawArticles();
-  drawInsight(briefing.insight); drawMarket(briefing); drawPublish();
+  drawSteps(); drawStats(); drawMarket(); drawAlerts(); drawBoard(); drawItem(); drawInsight(); drawMore(); drawPublish();
   $("raw").textContent = JSON.stringify(run, null, 2);
   $("decision").hidden = run.status !== "WAITING_APPROVAL";
+  $("summary").textContent = `${items().length}건 · Sheets → Notion → Slack`;
   $("comment").value = "";
+  tab("insight");
 }
 
 function drawSteps() {
@@ -117,105 +123,136 @@ function drawSteps() {
   const failedAt = run.status === "FAILED" ? (run.approval ? 2 : 0)
     : run.status === "MANUAL_REQUIRED" ? 2 : ["REJECTED", "COMPENSATED"].includes(run.status) ? at : -1;
   const now = failedAt >= 0 ? failedAt : at;
-  $("steps").replaceChildren();
-  STEPS.forEach((name, i) => el($("steps"), "li", name,
+  clear($("steps"));
+  ["수집", "승인", "게시", "확인"].forEach((name, i) => el($("steps"), "li", name,
     i < now ? "done" : i === now ? (failedAt >= 0 ? "fail" : "now") : ""));
 }
 
+function drawStats() {
+  const box = clear($("stats"));
+  [["", "전체"], ...SECTIONS].forEach(([key, name]) => {
+    const button = el(box, "button", null, "stat" + (only === key ? " on" : ""));
+    button.type = "button";
+    if (key) button.style.setProperty("--c", `var(--${key})`);
+    button.title = key ? `${name}만 크게 보기` : "모든 칸 보기";
+    el(button, "b", items().filter(i => !key || i.category === key).length);
+    el(button, "span", name);
+    button.onclick = () => { only = only === key ? "" : key; drawStats(); drawBoard(); };
+  });
+}
+
+function drawMarket() {
+  const box = clear($("market"));
+  ((run.briefing || {}).market || []).forEach(line => {
+    const found = /^(.+?):\s*([\d,.]+%?)\s*\(([+-][^,)]*),?\s*([^)]*)\)/.exec(line);
+    if (!found) return;  // '미연동' 안내 줄은 상세 탭에서 본다
+    const [, name, value, change, date] = found;
+    const quote = el(box, "div", null, "quote");
+    quote.title = date;
+    el(quote, "span", name, "muted");
+    el(quote, "b", value);
+    const sign = /^[+]0(bp|\.00%)?$/.test(change) ? "" : change[0] === "+" ? "up" : "down";
+    el(quote, "span", change, sign);
+  });
+}
+
 function drawAlerts() {
-  const box = $("alerts");
-  box.replaceChildren();
+  const box = clear($("alerts"));
   const add = (title, lines, tone) => {
     if (!lines || !lines.length) return;
-    const alert = el(box, "div", null, "alert " + (tone || ""));
-    el(alert, "b", title);
-    const list = el(alert, "ul");
+    const details = el(box, "details", null, tone || "");
+    el(details, "summary", `${title} ${lines.length}`);
+    const list = el(details, "ul");
     lines.forEach(line => el(list, "li", typeof line === "string" ? line : JSON.stringify(line)));
   };
-  if (run.manual) {
-    add("사람이 직접 확인해야 합니다", [run.manual.reason, ...(run.manual.leftovers || []).map(
-      item => item.guide || JSON.stringify(item))].filter(Boolean), "bad");
-  }
+  if (run.manual) add("직접 확인 필요", [run.manual.reason, ...(run.manual.leftovers || []).map(
+    item => item.guide || JSON.stringify(item))].filter(Boolean), "bad");
   add("오류", run.errors, "bad");
-  if (run.status === "WAITING_APPROVAL") add("승인 전에 확인하세요", run.risks);
-  add("수집·생성 중 실패한 곳", (run.briefing || {}).source_errors);
+  if (run.status === "WAITING_APPROVAL") {
+    const test = run.event_key.split(":").length > 2
+      ? [`시험용 실행(${run.event_key.split(":")[2]})입니다. 승인하면 실제로 게시됩니다.`] : [];
+    add("승인 전 주의", [...test, ...(run.risks || [])]);
+  }
+  add("수집 실패", (run.briefing || {}).source_errors);
 }
 
-function drawStats(briefing) {
-  const items = briefing.items || [];
-  const box = $("stats");
-  box.replaceChildren();
-  const stat = (value, label) => { const s = el(box, "div", null, "stat"); el(s, "b", value); el(s, "span", label); };
-  stat(items.length, "게시할 기사");
-  SECTIONS.forEach(([key, name]) => stat(items.filter(i => i.category === key).length, name));
-  stat(briefing.collected || 0, "수집한 기사");
-}
-
-function drawChips(briefing) {
-  const items = briefing.items || [];
-  const box = $("chips");
-  box.replaceChildren();
-  [["ALL", "전체"], ...SECTIONS].forEach(([key, name]) => {
-    const count = key === "ALL" ? items.length : items.filter(i => i.category === key).length;
-    const chip = el(box, "button", `${name} ${count}`, key === section ? "on" : "");
-    chip.type = "button";
-    chip.onclick = () => { section = key; drawChips(briefing); drawArticles(); };
-  });
-}
-
-function drawArticles() {
-  const box = $("articles");
-  box.replaceChildren();
+function visible(category) {
   const word = $("search").value.trim().toLowerCase();
-  const items = ((run.briefing || {}).items || []).filter(item =>
-    (section === "ALL" || item.category === section)
+  return items().filter(item => item.category === category
     && (!word || (item.headline + " " + item.summary).toLowerCase().includes(word))
     && (!$("single").checked || item.sources.length === 1));
-  if (!items.length) { el(box, "p", "보여 줄 기사가 없습니다.", "muted"); return; }
-  SECTIONS.forEach(([key, name]) => {
-    const group = items.filter(item => item.category === key);
-    if (!group.length) return;
-    el(box, "h3", `${name} (${group.length})`);
-    group.forEach(item => {
-      const card = el(box, "article", null, "card");
-      const tags = el(card, "div", null, "tags");
-      if (item.sector) el(tags, "span", item.sector, "badge");
-      const [proof, tone] = {OFFICIAL: ["공식 발표", "good"], MULTI: ["복수 매체", "good"],
-                             SINGLE: ["단일 매체", "warn"]}[item.evidence] || [item.evidence, ""];
-      el(tags, "span", proof, "badge " + tone);
-      (item.watch_hits || []).forEach(hit => el(tags, "span", "#" + hit, "badge"));
-      el(card, "h4", item.headline);
-      el(card, "p", item.summary);
-      links(card, item.sources);
-      if (item.reason || item.market_note) {
-        const more = el(card, "details");
-        el(more, "summary", `선별 근거 · 점수 ${item.score}`);
-        if (item.reason) el(more, "p", "채택 이유: " + item.reason);
-        if (item.market_note) el(more, "p", "시장 영향(교육용): " + item.market_note);
-      }
+}
+
+function drawBoard() {
+  const board = clear($("board"));
+  SECTIONS.forEach(([key, name], index) => {
+    if (only && only !== key) return;
+    const list = visible(key);
+    // 윗줄 3칸, 아랫줄 2칸
+    const pane = el(board, "section", null, "pane" + (only ? " solo" : index > 2 ? " wide" : ""));
+    pane.style.setProperty("--c", `var(--${key})`);
+    el(pane, "h2", `${name} ${list.length}`);
+    const ul = el(pane, "ul");
+    if (!list.length) el(el(ul, "li"), "div", "특이 이슈 없음", "row muted");
+    list.forEach(item => {
+      const index = items().indexOf(item);
+      const row = el(el(ul, "li"), "button", null,
+        "row" + (picked === index ? " on" : "") + (seen.has(index) ? " seen" : ""));
+      row.type = "button"; row.dataset.index = index;
+      el(row, "span", item.headline, "title");
+      const sub = el(row, "span", null, "sub");
+      if (item.sector) el(sub, "span", item.sector);
+      el(sub, "span", PROOF[item.evidence] || item.evidence, item.sources.length > 1 ? "multi" : "");
+      el(sub, "span", host(item.sources[0]));
+      row.onclick = () => pick(index);
     });
   });
 }
 
-function drawInsight(insight) {
-  const box = panel("insight");
-  box.replaceChildren();
+function pick(index) {
+  picked = index; seen.add(index);
+  document.querySelectorAll(".row[data-index]").forEach(row => {
+    const on = Number(row.dataset.index) === index;
+    row.classList.toggle("on", on);
+    if (on) { row.classList.add("seen"); row.scrollIntoView({block: "nearest"}); }
+  });
+  drawItem(); tab("item");
+}
+
+function drawItem() {
+  const box = clear(panel("item"));
+  const item = picked === null ? null : items()[picked];
+  if (!item) { el(box, "p", "왼쪽에서 기사를 누르면 요약과 원문 링크가 여기에 나옵니다. ↑↓ 키로 넘길 수 있습니다.", "muted"); return; }
+  const tags = el(box, "div", null, "tags");
+  el(tags, "span", (SECTIONS.find(s => s[0] === item.category) || [])[1] || item.category, "badge");
+  if (item.sector) el(tags, "span", item.sector, "badge");
+  el(tags, "span", PROOF[item.evidence] || item.evidence, "badge " + (item.sources.length > 1 ? "good" : "warn"));
+  (item.watch_hits || []).forEach(hit => el(tags, "span", "#" + hit, "badge"));
+  el(box, "h4", item.headline);
+  el(box, "p", item.summary);
+  el(box, "h3", "원문");
+  links(box, item.sources);
+  if (item.market_note) { el(box, "h3", "시장 영향 (교육용)"); el(box, "p", item.market_note); }
+  el(box, "h3", `선별 근거 · 점수 ${item.score}`);
+  el(box, "p", item.reason || "기록 없음", "muted");
+}
+
+function drawInsight() {
+  const box = clear(panel("insight"));
+  const insight = (run.briefing || {}).insight;
   if (!insight) { el(box, "p", "이 실행에는 인사이트가 없습니다.", "muted"); return; }
-  const claims = (title, list) => {
-    if (!list || !list.length) return;
-    el(box, "h3", title);
-    list.forEach(claim => {
-      const card = el(box, "div", null, "card");
-      el(card, "span", "확신도 " + claim.confidence, "badge");
-      el(card, "p", claim.text);
-      links(card, claim.sources);
-    });
+  const block = (claim) => {
+    const card = el(box, "div", null, "block");
+    el(card, "span", "확신도 " + claim.confidence, "badge");
+    el(card, "p", claim.text);
+    links(card, claim.sources);
   };
+  const claims = (title, list) => { if (list && list.length) { el(box, "h3", title); list.forEach(block); } };
   claims("오늘의 핵심 테제", [insight.thesis]);
   claims("돈의 흐름", insight.money_flow);
   if ((insight.sectors || []).length) el(box, "h3", "섹터별 관점");
   (insight.sectors || []).forEach(view => {
-    const card = el(box, "div", null, "card");
+    const card = el(box, "div", null, "block");
     el(card, "h4", `${view.sector} · 확신도 ${view.confidence}`);
     el(card, "p", "늘려 볼 재료: " + view.for_more);
     el(card, "p", "반대 근거: " + view.for_less);
@@ -228,20 +265,19 @@ function drawInsight(insight) {
   el(box, "p", "교육용 시나리오이며 투자 권유가 아닙니다.", "muted");
 }
 
-function drawMarket(briefing) {
-  const box = panel("market");
-  box.replaceChildren();
-  el(box, "h3", "시장 수치");
-  (briefing.market || []).forEach(line => el(box, "div", line, "card"));
-  if (!(briefing.market || []).length) el(box, "p", "수치가 없습니다.", "muted");
+function drawMore() {
+  const box = clear(panel("more"));
+  const briefing = run.briefing || {};
   el(box, "h3", "앞으로의 일정");
   (briefing.events || []).forEach(event => {
-    const card = el(box, "div", null, "card");
+    const card = el(box, "div", null, "block");
     el(card, "b", `${event.date}  ${event.title}`);
     links(card, event.sources);
   });
   if (!(briefing.events || []).length) el(box, "p", "일정이 없습니다.", "muted");
-  el(box, "h3", "제외한 기사");
+  el(box, "h3", "시장 수치");
+  (briefing.market || []).forEach(line => el(box, "div", line));
+  el(box, "h3", `제외한 기사 (수집 ${briefing.collected || 0}건 중)`);
   const table = el(box, "table");
   Object.entries(briefing.dropped || {}).sort((a, b) => b[1] - a[1]).forEach(([reason, count]) => {
     const row = el(table, "tr"); el(row, "td", reason); el(row, "td", count);
@@ -249,14 +285,12 @@ function drawMarket(briefing) {
 }
 
 function drawPublish() {
-  const box = panel("publish");
-  box.replaceChildren();
-  el(box, "h3", "승인하면 쓰는 곳 (위에서부터 순서대로)");
+  const box = clear(panel("publish"));
+  el(box, "h3", "게시 대상 (위에서부터 순서대로)");
   (run.plan || []).forEach((step, i) => {
-    const card = el(box, "div", null, "card");
-    const done = (run.completed || []).includes(step.tool);
-    el(card, "b", `${i + 1}. ${step.tool}  `);
-    if (done) el(card, "span", "완료", "badge good");
+    const card = el(box, "div", null, "block");
+    el(card, "b", `${i + 1}. ${step.tool} `);
+    if ((run.completed || []).includes(step.tool)) el(card, "span", "완료", "badge good");
     el(card, "p", `${step.target}: ${step.action}`);
     const ref = (run.refs || {})[step.tool];
     if (ref && ref.url) links(card, [ref.url]);
@@ -264,28 +298,42 @@ function drawPublish() {
   if (run.approval) {
     el(box, "h3", "결정 기록");
     el(box, "div", `${run.approval.action} · ${run.approval.approver_id}`
-      + (run.approval.comment ? ` · ${run.approval.comment}` : ""), "card");
+      + (run.approval.comment ? ` · ${run.approval.comment}` : ""), "block");
   }
   if ((run.compensation || []).length) {
     el(box, "h3", "되돌리기 결과");
     el(box, "pre", JSON.stringify(run.compensation, null, 2));
   }
+  el(box, "p", run.run_id, "muted");
 }
 
-// ---------- 동작 ----------
-async function decide(action) {
-  const question = action === "APPROVE"
-    ? `${(run.briefing.items || []).length}건을 Sheets, Notion, Slack에 게시합니다. 승인할까요?\n(Slack 글은 지워도 이미 읽은 사람에게는 되돌릴 수 없습니다)`
-    : "이 브리핑을 거절합니다. 외부에는 아무것도 쓰지 않습니다. 거절할까요?";
-  if (!window.confirm(question)) return;
+// ---------- 승인·거절 ----------
+async function send(action) {
   await work(action === "APPROVE" ? "게시하는 중" : "거절하는 중", async () => {
     const id = run.run_id;
-    try {
-      show(await api(`/v1/runs/${encodeURIComponent(id)}/approval`, {action, comment: $("comment").value}));
-    } finally { await loadRuns(); }
+    try { show(await api(`/v1/runs/${encodeURIComponent(id)}/approval`, {action, comment: $("comment").value})); }
+    finally { await loadRuns(); }
   });
 }
+$("approve").onclick = () => {
+  const box = clear($("confirm-body"));
+  const parts = run.event_key.split(":");
+  if (parts.length > 2) el(box, "p", `이 실행은 시험용(${parts[2]})입니다. 그래도 실제 Sheets·Notion·Slack에 게시됩니다.`, "callout");
+  el(box, "p", `${parts[1]} 브리핑 ${items().length}건을 게시합니다.`);
+  const list = el(box, "ul");
+  (run.plan || []).forEach(step => el(list, "li", `${step.tool}: ${step.action}`));
+  el(box, "p", "성공한 게시는 이 화면에서 되돌릴 수 없습니다. 읽힌 Slack 글은 지워도 되돌릴 수 없습니다.", "muted");
+  $("agree").checked = false; $("publish").disabled = true;
+  $("confirm").showModal();
+};
+$("agree").onchange = () => { $("publish").disabled = !$("agree").checked; };
+$("cancel").onclick = () => $("confirm").close();
+$("publish").onclick = () => { $("confirm").close(); send("APPROVE"); };
+$("reject").onclick = () => {
+  if (window.confirm("이 브리핑을 거절합니다. 외부에는 아무것도 쓰지 않습니다. 거절할까요?")) send("REJECT");
+};
 
+// ---------- 동작 ----------
 $("auth").onsubmit = event => {
   event.preventDefault();
   work("연결하는 중", async () => {
@@ -295,17 +343,22 @@ $("auth").onsubmit = event => {
   });
 };
 $("start").onclick = () => work("기사를 모으고 분석하는 중입니다. 3~4분 걸립니다", async () => {
-  show(await api("/v1/runs", {}));
+  const data = await api("/v1/runs", {});
   await loadRuns();
+  show(data);
 });
-$("approve").onclick = () => decide("APPROVE");
-$("reject").onclick = () => decide("REJECT");
-$("search").oninput = () => run && drawArticles();
-$("single").onchange = () => run && drawArticles();
+$("runs").onchange = () => work("불러오는 중", () => open($("runs").value));
+$("search").oninput = () => run && drawBoard();
+$("single").onchange = () => run && drawBoard();
 $("token").oninput = lock;
-document.querySelectorAll("#tabs button").forEach(tab => {
-  tab.onclick = () => document.querySelectorAll("#tabs button").forEach(other => {
-    other.classList.toggle("on", other === tab);
-    panel(other.dataset.tab).hidden = other !== tab;
-  });
+document.querySelectorAll("#tabs button").forEach(b => { b.onclick = () => tab(b.dataset.tab); });
+document.addEventListener("keydown", event => {
+  if (!run || $("confirm").open || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+  if (["INPUT", "SELECT"].includes(document.activeElement.tagName)) return;
+  const order = [...document.querySelectorAll(".row[data-index]")].map(row => Number(row.dataset.index));
+  if (!order.length) return;
+  event.preventDefault();
+  const at = order.indexOf(picked);
+  const next = at < 0 ? 0 : Math.min(order.length - 1, Math.max(0, at + (event.key === "ArrowDown" ? 1 : -1)));
+  pick(order[next]);
 });

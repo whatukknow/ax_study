@@ -8,65 +8,68 @@
 </head>
 <body>
 <header class="top">
-  <strong>금융 브리핑 · 승인 콘솔</strong>
+  <strong class="brand">브리핑 콘솔</strong>
+  <select id="runs" aria-label="실행 선택" disabled><option>실행 목록</option></select>
+  <span id="status" class="badge" hidden></span>
+  <ol id="steps" class="steps"></ol>
+  <span class="grow"></span>
+  <button id="start" disabled>＋ 새 브리핑</button>
   <form id="auth" class="auth">
     <input id="token" type="password" placeholder="승인 토큰" autocomplete="off" aria-label="승인 토큰">
     <button type="submit" class="primary">연결</button>
   </form>
 </header>
 
-<div class="layout">
-  <aside>
-    <button id="start" class="wide" disabled>＋ 오늘 브리핑 만들기</button>
-    <h2>실행 목록</h2>
-    <ul id="runs" class="runs"></ul>
-  </aside>
+<div id="notice" class="notice" role="status">승인 토큰을 넣고 연결을 누르세요.</div>
 
-  <main>
-    <div id="notice" class="notice" role="status">승인 토큰을 넣고 <b>연결</b>을 누르세요.</div>
+<div id="detail" class="detail" hidden>
+  <div class="bar">
+    <div id="stats" class="stats"></div>
+    <div id="market" class="market"></div>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="제목·요약 검색" aria-label="검색">
+    <label><input id="single" type="checkbox"> 단일 매체만</label>
+    <div id="alerts" class="alerts"></div>
+  </div>
 
-    <div id="detail" hidden>
-      <section class="head">
-        <div>
-          <h1 id="title"></h1>
-          <p id="meta" class="muted"></p>
-        </div>
-        <span id="status" class="badge"></span>
-      </section>
-
-      <ol id="steps" class="steps"></ol>
-      <div id="alerts"></div>
-      <div id="stats" class="stats"></div>
-
+  <main class="work">
+    <div id="board" class="board"></div>
+    <aside class="side">
       <nav class="tabs" id="tabs">
-        <button data-tab="articles" class="on">기사</button>
-        <button data-tab="insight">인사이트</button>
-        <button data-tab="market">수치·일정</button>
-        <button data-tab="publish">게시 대상·결과</button>
-        <button data-tab="raw">원본 데이터</button>
+        <button data-tab="item">기사 상세</button>
+        <button data-tab="insight" class="on">인사이트</button>
+        <button data-tab="more">일정·제외</button>
+        <button data-tab="publish">게시</button>
+        <button data-tab="raw">원본</button>
       </nav>
-
-      <section data-panel="articles">
-        <div class="filters">
-          <input id="search" type="search" placeholder="제목·요약 검색">
-          <label><input id="single" type="checkbox"> 단일 매체만</label>
-        </div>
-        <div id="chips" class="chips"></div>
-        <div id="articles"></div>
-      </section>
-      <section data-panel="insight" hidden></section>
-      <section data-panel="market" hidden></section>
-      <section data-panel="publish" hidden></section>
-      <section data-panel="raw" hidden><pre id="raw"></pre></section>
-
-      <div id="decision" class="decision" hidden>
-        <input id="comment" placeholder="의견(선택)" maxlength="500">
-        <button id="reject" class="danger">거절</button>
-        <button id="approve" class="primary">승인하고 게시</button>
+      <div class="panels">
+        <section data-panel="item" hidden></section>
+        <section data-panel="insight"></section>
+        <section data-panel="more" hidden></section>
+        <section data-panel="publish" hidden></section>
+        <section data-panel="raw" hidden><pre id="raw"></pre></section>
       </div>
-    </div>
+    </aside>
   </main>
+
+  <footer id="decision" class="decision" hidden>
+    <span id="summary" class="muted"></span>
+    <input id="comment" placeholder="의견(선택)" maxlength="500" aria-label="의견">
+    <button id="reject" class="danger">거절</button>
+    <button id="approve" class="primary">승인하고 게시…</button>
+  </footer>
 </div>
+
+<dialog id="confirm">
+  <h2>게시하기 전에 확인하세요</h2>
+  <div id="confirm-body"></div>
+  <label class="check"><input id="agree" type="checkbox"> 위 내용을 확인했고, 실제로 게시합니다.</label>
+  <div class="actions">
+    <button id="cancel">취소</button>
+    <button id="publish" class="primary" disabled>게시</button>
+  </div>
+</dialog>
 <script>/*__JS__*/</script>
 </body>
 </html>

@@ -118,6 +118,8 @@ class FakeServer:
 
     def __init__(self):
         self.rows, self.pages, self.messages = [], {}, []
+        self.articles, self.has_articles_tab = [], False
+        self.fail_articles = False
         self.lose_slack_response = False
 
     def handle(self, request: httpx.Request) -> httpx.Response:
@@ -125,12 +127,25 @@ class FakeServer:
         body = json.loads(request.content) if request.content else {}
         ok = lambda data: httpx.Response(200, json=data)
         if host == "sheets.googleapis.com":
+            if path.endswith("values:batchUpdate"):
+                for change in body["data"]:
+                    self.articles[int(change["range"].rsplit("!C", 1)[1]) - 1][2] = change["values"][0][0]
+                return ok({})
+            if path.endswith(":batchUpdate"):
+                self.has_articles_tab = True
+                return ok({})
+            if "/values/" not in path:  # 탭 목록
+                titles = ["ledger"] + (["articles"] if self.has_articles_tab else [])
+                return ok({"sheets": [{"properties": {"title": t}} for t in titles]})
+            table = self.articles if "'articles'" in path else self.rows
             if method == "POST":
-                self.rows.append(body["values"][0])
+                if table is self.articles and len(self.articles) and self.fail_articles:
+                    return httpx.Response(400, json={"error": {"message": "quota"}})
+                table.extend(body["values"])
             elif method == "PUT":
                 number = int(path.rsplit("!C", 1)[1].split(":")[0])
-                self.rows[number - 1][2] = body["values"][0][0]
-            return ok({"values": self.rows})
+                table[number - 1][2] = body["values"][0][0]
+            return ok({"values": table})
         if host == "api.notion.com":
             parts = path.split("/")[2:]
             if method == "POST":
@@ -391,13 +406,25 @@ class RealAdapterTest(Base):
         self.assertEqual(done["status"], "SUCCEEDED", done["errors"])
         self.assertEqual((len(self.server.rows), len(self.server.pages), len(self.server.messages)), (1, 1, 1))
         self.assertEqual(self.server.rows[0][2], "RECORDED")
+        header, *articles = self.server.articles
+        self.assertEqual(header[3:6], ["section", "sector", "headline"])
+        self.assertEqual(len(articles), self.server.rows[0][3])
+        self.assertTrue(all(row[2] == "RECORDED" and row[5] and row[6] and row[10] for row in articles))
 
     async def test_slack_failure_compensates_real_adapters(self):
         done = await self.run_approved(self.real_service(["slack_fail"]))
         self.assertEqual(done["status"], "COMPENSATED", done["errors"])
         self.assertEqual(self.server.rows[0][2], "CANCELLED")
+        self.assertEqual({row[2] for row in self.server.articles[1:]}, {"CANCELLED"})
         self.assertTrue(all(page["in_trash"] for page in self.server.pages.values()))
         self.assertEqual(self.server.messages, [])
+
+    async def test_failed_article_rows_never_leave_an_active_ledger_row(self):
+        self.server.fail_articles = True
+        done = await self.run_approved(self.real_service())
+        self.assertNotEqual(done["status"], "SUCCEEDED")
+        self.assertEqual([row[2] for row in self.server.rows], ["CANCELLED"] * len(self.server.rows))
+        self.assertEqual((self.server.pages, self.server.messages), ({}, []))
 
     async def test_lost_slack_response_is_found_by_marker(self):
         self.server.lose_slack_response = True

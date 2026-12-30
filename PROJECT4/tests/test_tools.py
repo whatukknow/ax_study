@@ -126,7 +126,11 @@ class SheetsTest(Base):
         def handler(request):
             if request.url.host == "oauth2.googleapis.com":
                 return {"access_token": "access", "expires_in": 3600}
-            return {"values": rows} if request.method == "GET" else {}
+            if request.method == "GET" and "/values/" not in str(request.url):  # 탭 목록
+                return {"sheets": [{"properties": {"title": t}} for t in ("ledger", "articles")]}
+            if request.method != "GET":
+                return {}
+            return {"values": [] if "articles" in unquote(str(request.url)) else rows}
         return Fake(handler)
 
     async def test_execute_signs_jwt_and_appends_raw(self):
@@ -136,7 +140,10 @@ class SheetsTest(Base):
         claims = jwt.decode(form["assertion"], self.public_key, algorithms=["RS256"],
                             audience="https://oauth2.googleapis.com/token")
         self.assertEqual(claims["iss"], "bot@test")
-        append = fake.requests[1]
+        append, articles = [r for r in fake.requests if "googleapis.com/v4" in str(r.url) and r.method == "POST"]
+        self.assertIn("'articles'!A:L:append", unquote(str(articles.url)))
+        written = json.loads(articles.content)["values"]
+        self.assertEqual((len(written), written[0][0], written[0][2]), (1, "r1", "RECORDED"))
         self.assertIn("'ledger'!A:E:append", unquote(str(append.url)))
         self.assertEqual(append.url.params["valueInputOption"], "RAW")
         row = json.loads(append.content)["values"][0]
@@ -148,8 +155,7 @@ class SheetsTest(Base):
         step = SheetsStep(fake.transport)
         ref = await step.find_existing("r1")
         await step.compensate(ref)
-        update = fake.requests[-1]
-        self.assertEqual(update.method, "PUT")
+        update = [r for r in fake.requests if r.method == "PUT"][-1]
         self.assertIn("C2:E2", unquote(str(update.url)))
         self.assertEqual(json.loads(update.content)["values"][0][:2], ["CANCELLED", None])
         rows[1][2] = "CANCELLED"

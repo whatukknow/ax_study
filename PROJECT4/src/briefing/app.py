@@ -55,7 +55,7 @@ def default_steps():
 def targets() -> dict[str, str]:
     """승인 화면에 보여 줄 쓰기 대상(비밀값 아님)."""
     return {
-        "sheets": f"Google Sheets {env('GOOGLE_SHEET_ID', '(미설정)')} / 탭 {env('GOOGLE_SHEET_TAB', 'ledger')}",
+        "sheets": f"Google Sheets {env('GOOGLE_SHEET_ID', '(미설정)')} / 탭 {env('GOOGLE_SHEET_TAB', 'ledger')}(실행 1행)·{env('GOOGLE_SHEET_ARTICLES_TAB', 'articles')}(기사별 1행)",
         "notion": f"Notion 상위 페이지 {env('NOTION_PARENT_PAGE_ID', '(미설정)')}",
         "slack": f"Slack 채널 {env('SLACK_CHANNEL_ID', '(미설정)')}",
     }

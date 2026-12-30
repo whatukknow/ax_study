@@ -138,8 +138,17 @@ uv run python -m briefing.analysis report --days 7
 |---|---|
 | 하루 1회 실행 | 원본처럼 장중 속보를 이어 올리지 못함 |
 | Slack 메시지 1건 | 전체 브리핑은 Notion에만 있고 Slack은 요약. 섹션별 스레드 없음 |
-| Sheets 원장은 실행 1행 | 기사 단위 누적은 로컬 파일. 게시 직후 자동 분석 없음 |
+| 게시 직후 자동 분석 없음 | 누적 분석은 직접 명령을 실행해야 함 |
 | 승인 단계 | 승인하기 전까지 게시되지 않음 |
 
 그 밖의 한계: 상장/비상장 구분은 LLM 추측이라 틀릴 수 있다. 증권사 데일리는 가져오지 않는다.
 후보 상한(150건) 때문에 약 870건은 LLM이 보지 않는다. 중복 규칙은 표현이 많이 다르면 놓친다.
+
+## 11. 기사 단위 시트 저장 (추가)
+
+`ledger` 탭(실행 1행)은 그대로이고, `articles` 탭에 기사 1건당 1행을 쓴다. 열: `run_id, date, status, section,
+sector, headline, summary, market_note, evidence, score, links, updated_at`. 탭이 없으면 첫 승인 때 만든다.
+
+- 도구의 호출 약속(execute·find·verify·compensate)은 그대로이고 Sheets 단계가 쓰는 내용만 늘었다.
+- 승인 전에는 쓰지 않는다. 기사 행 쓰기가 실패하면 원장 행과 함께 `CANCELLED`가 되거나 사람에게 넘어간다.
+- 분석·필터에는 `status`가 `RECORDED`인 행만 쓴다.
