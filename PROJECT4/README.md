@@ -20,7 +20,7 @@ LangGraph 그래프, 사람 승인, 보상, 감사로그, 도구 계약은 그�
 
 | 항목 | 상태 |
 |---|---|
-| 단위·시나리오 시험 88개 (가짜 도구) | 통과 ([출력](docs/evidence/unit_tests_20261230_v3.txt), 에이전트 실행) |
+| 단위·시나리오 시험 92개 (가짜 도구) | 통과 ([출력](docs/evidence/unit_tests_20261230_v4.txt), 에이전트 실행) |
 | 콘텐츠 개선 후 실제 게시 | 2026-12-30 1회, 사람이 승인, 54건 ([감사로그](docs/evidence/real_run_v2_audit.jsonl)) |
 | 실제 PostgreSQL + 가짜 도구 연기 시험(smoke), 서버 재시작 후 재개 포함 | 2026-12-29 에이전트 실행 ([기록](docs/evidence/smoke_run.txt)) |
 | 예약 실행 1회 (가짜 도구) | 2026-12-29 에이전트 실행 ([감사로그](docs/evidence/smoke_audit.jsonl)) |
@@ -84,6 +84,7 @@ notepad .env
 | `APPROVER_TOKEN` | API·승인 화면 비밀번호 | 모든 API 요청을 503으로 거절 |
 | `GOOGLE_SERVICE_ACCOUNT_FILE`, `GOOGLE_SHEET_ID`, `GOOGLE_SHEET_TAB` | 원장 시트 | 원장 단계 실패 |
 | `GOOGLE_SHEET_ARTICLES_TAB` | 기사 1건당 1행을 쌓는 탭(없으면 자동 생성) | `articles` |
+| `ECOS_API_KEY`, `DATA_GO_KR_KEY`, `DART_API_KEY`, `FRED_API_KEY` | (선택) 국내 금리·지수·금, 상장사 공시, 지표 발표일. 없으면 해당 항목만 건너뜀 | 비워 둠 |
 | `NOTION_TOKEN`, `NOTION_PARENT_PAGE_ID` | 보고서를 만들 곳 | Notion 단계 실패 |
 | `SLACK_BOT_TOKEN`, `SLACK_CHANNEL_ID` | 게시할 채널 | Slack 단계 실패 |
 | `SCHEDULE_TIME` | 매일 실행 시각(한국 시간, `HH:MM`) | 예약 실행 끔 |
@@ -96,7 +97,7 @@ notepad .env
 uv run --offline python -m unittest discover -s tests -t .
 ```
 
-마지막에 `Ran 88 tests` 와 `OK`가 나오면 정상입니다. 중간의 `[FAULT 주입]` 문구는 의도한 실패 시험입니다.
+마지막에 `Ran 92 tests` 와 `OK`가 나오면 정상입니다. 중간의 `[FAULT 주입]` 문구는 의도한 실패 시험입니다.
 
 ## 4. 실행
 

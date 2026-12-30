@@ -268,6 +268,14 @@ function drawInsight() {
 function drawMore() {
   const box = clear(panel("more"));
   const briefing = run.briefing || {};
+  el(box, "h3", `상장사 주요 공시 (DART) ${(briefing.filings || []).length}`);
+  (briefing.filings || []).forEach(filing => {
+    const card = el(box, "div", null, "block");
+    el(card, "b", filing.title);
+    el(card, "div", filing.date, "muted");
+    links(card, filing.sources);
+  });
+  if (!(briefing.filings || []).length) el(box, "p", "공시가 없거나 DART 키가 없습니다.", "muted");
   el(box, "h3", "앞으로의 일정");
   (briefing.events || []).forEach(event => {
     const card = el(box, "div", null, "block");

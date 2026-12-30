@@ -1,12 +1,14 @@
-"""모닝브리핑 수치. FRED(세인트루이스 연은)의 공개 CSV를 읽는다. 키가 필요 없다.
+"""모닝브리핑 수치. 미국 지표는 FRED(세인트루이스 연은)의 공개 CSV(키 불필요)를 읽고,
+국내 금리·환율·지수·금은 API 키가 있을 때 openapi.py가 가져온다.
 
-FRED는 며칠 늦게 갱신되는 항목이 있어 값마다 기준일을 함께 적는다.
-금 현물과 국내 금리는 이 경로에 없어 '미연동'으로 표시한다.
+갱신이 며칠 늦는 항목이 있어 값마다 기준일을 함께 적는다.
 """
 import asyncio
 from datetime import date, timedelta
 
 from briefing.collect.feeds import fetch
+from briefing.collect.openapi import korea_lines
+from briefing.config import env
 
 URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}&cosd={}"
 SERIES = [  # (FRED 코드, 이름, 금리 여부)
@@ -14,7 +16,7 @@ SERIES = [  # (FRED 코드, 이름, 금리 여부)
     ("DGS2", "미 국채 2년", True), ("DGS10", "미 국채 10년", True),
     ("DEXKOUS", "원/달러", False), ("DCOILWTICO", "WTI(달러)", False),
 ]
-MISSING = "금: 미연동 · 국내 국채금리: 미연동"
+NEEDS_KEY = [("ECOS_API_KEY", "국내 금리·기준금리"), ("DATA_GO_KR_KEY", "코스피·코스닥·금")]
 
 
 def describe(name: str, is_rate: bool, csv: str) -> str:
@@ -43,4 +45,9 @@ async def market_lines(fetcher=fetch) -> list[str]:
         except Exception:
             return f"{name}: 가져오지 못함"
 
-    return [*await asyncio.gather(*(one(*series) for series in SERIES)), MISSING]
+    # 한국은행 환율(당일에 가깝다)이 있으면 FRED 환율은 뺀다
+    series = [s for s in SERIES if not (s[0] == "DEXKOUS" and env("ECOS_API_KEY"))]
+    lines = [*await asyncio.gather(*(one(*each) for each in series)),
+             *await korea_lines(date.today().isoformat())]
+    missing = [label for key, label in NEEDS_KEY if not env(key)]
+    return [*lines, "미연동(API 키 없음): " + ", ".join(missing)] if missing else lines

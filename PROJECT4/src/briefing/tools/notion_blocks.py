@@ -127,6 +127,10 @@ def build_blocks(briefing: Briefing) -> list[dict]:
     blocks.append(text_block("heading_1", "5. [비상장사] 섹터 데일리"))
     blocks += _sector_blocks(by_category[Category.UNLISTED], UNLISTED_SECTORS)
 
+    if briefing.filings:
+        blocks.append(text_block("heading_2", "상장사 주요 공시 (DART)"))
+        blocks += [block("bulleted_list_item", _linked(f"{e.date} {e.title}", e.sources)) for e in briefing.filings]
+
     blocks.append(text_block("heading_1", "6. 모닝브리핑 수치"))
     blocks += [text_block("bulleted_list_item", line) for line in briefing.market] or [
         text_block("paragraph", "수치 없음")]

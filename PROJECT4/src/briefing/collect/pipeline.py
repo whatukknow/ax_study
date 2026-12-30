@@ -359,7 +359,7 @@ def _record(log_path, date: str, rows: list[dict]) -> None:
 
 async def build_briefing(date: str, *, llm, watch_keywords: list[str], fetcher=None,
                          analyst=None, market=None, history: str = "", log_path=None,
-                         calendar_path=None) -> Briefing:
+                         calendar_path=None, filings=None, releases=None) -> Briefing:
     """date는 KST 날짜(YYYY-MM-DD). LLM 출력이 계속 잘못되면 ValueError(외부 변경 없음)."""
     day_end = datetime.combine(Date.fromisoformat(date), time.max, tzinfo=KST)
     end = min(day_end, datetime.now(KST))
@@ -414,5 +414,19 @@ async def build_briefing(date: str, *, llm, watch_keywords: list[str], fetcher=N
             briefing.insight, briefing.events = await analyze(analyst, briefing, history)
         except Exception as error:
             briefing.source_errors.append(f"인사이트 생성: {type(error).__name__}")
-    briefing.events = sorted([*manual_events(calendar_path, date), *briefing.events], key=lambda e: e.date)
+    released: list[Event] = []
+    for name, job in (("DART 공시", filings), ("지표 발표 일정", releases)):
+        if not job:
+            continue
+        try:
+            found = await job(date)
+        except Exception as error:  # 오류 내용에 키가 든 주소가 섞일 수 있어 종류만 남긴다
+            briefing.source_errors.append(f"{name}: {type(error).__name__}")
+            continue
+        if job is filings:
+            briefing.filings = found
+        else:
+            released = found
+    briefing.events = sorted([*manual_events(calendar_path, date), *released, *briefing.events],
+                             key=lambda e: e.date)
     return briefing

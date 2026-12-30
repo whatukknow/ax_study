@@ -36,12 +36,14 @@ def default_collect(llm_factory=None):
         keywords = [word.strip() for word in env("WATCH_KEYWORDS").split(",") if word.strip()]
         from briefing.analysis import recent_history
         from briefing.collect.market import market_lines
+        from briefing.collect.openapi import dart_filings, release_calendar
 
         llm = (llm_factory or make_llm)()
         return await build_briefing(date, llm=llm, watch_keywords=keywords,
                                     analyst=llm, market=market_lines, history=recent_history(date),
                                     log_path=ROOT / "logs" / "screening.jsonl",
-                                    calendar_path=ROOT / "calendar.csv")
+                                    calendar_path=ROOT / "calendar.csv",
+                                    filings=dart_filings, releases=release_calendar)
 
     return collect
 

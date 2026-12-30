@@ -152,3 +152,16 @@ sector, headline, summary, market_note, evidence, score, links, updated_at`. 탭
 - 도구의 호출 약속(execute·find·verify·compensate)은 그대로이고 Sheets 단계가 쓰는 내용만 늘었다.
 - 승인 전에는 쓰지 않는다. 기사 행 쓰기가 실패하면 원장 행과 함께 `CANCELLED`가 되거나 사람에게 넘어간다.
 - 분석·필터에는 `status`가 `RECORDED`인 행만 쓴다.
+
+## 12. 공식 API 연동 (키가 있을 때만)
+
+| `.env` 변수 | 출처 | 채우는 것 |
+|---|---|---|
+| `ECOS_API_KEY` | 한국은행 ECOS | 기준금리, 국고채 3·10년, 원/달러 매매기준율 |
+| `DATA_GO_KR_KEY` | 공공데이터포털 금융위원회 | 코스피, 코스닥, KRX 금시장 금 시세(영업일 하루 뒤 오후 갱신) |
+| `DART_API_KEY` | OpenDART | 상장사 주요 공시(어제·오늘, 최대 15건, 정정 공시 제외) |
+| `FRED_API_KEY` | FRED | 앞으로 14일의 미국 주요 지표 발표일 |
+
+키가 없으면 해당 항목만 건너뛴다. 코드는 `collect/openapi.py`. 2026-12-30 실제 키 확인 결과:
+ECOS 4개 항목·코스피·코스닥·DART(15건)는 정상. 금 시세는 403(일반상품시세정보 활용신청 직후, 권한 반영 대기로 추정).
+FRED 발표 일정은 0건(주요 지표의 2027년 일정이 아직 올라와 있지 않음 — 올라온 뒤 확인 필요).

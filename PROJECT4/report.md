@@ -13,7 +13,7 @@
 
 | 확인 | 범위 | 결과 |
 |---|---|---|
-| 단위·시나리오 시험 | 가짜 도구·가짜 HTTP·가짜 LLM, 메모리 체크포인터 | 88개 중 88개 통과 (2026-12-30, [출력](docs/evidence/unit_tests_20261230_v3.txt)) |
+| 단위·시나리오 시험 | 가짜 도구·가짜 HTTP·가짜 LLM, 메모리 체크포인터 | 92개 중 92개 통과 (2026-12-30, [출력](docs/evidence/unit_tests_20261230_v4.txt)) |
 | 콘텐츠 개선 후 실제 게시 | 수동 시작, 사람이 승인 화면에서 승인 | `SUCCEEDED`, 54건, 재시도·오류 없음. `run-e1760a47b239426d` ([감사로그](docs/evidence/real_run_v2_audit.jsonl), [개선 기록](docs/content_upgrade.md)) |
 | 연기 시험(smoke), 에이전트 실행 | **실제 PostgreSQL** + 가짜 수집기·도구 | 승인 `SUCCEEDED`, 거절 `REJECTED`, 401·409·중복, `COMPENSATED`, `MANUAL_REQUIRED` 확인. 대표 run_id `run-53b815c8310e458a` ([기록](docs/evidence/smoke_run.txt), [감사로그](docs/evidence/smoke_audit.jsonl)) |
 | 실제 서비스 3종: 정상 게시 | 수동 시작, 사람이 승인 화면에서 승인 | `SUCCEEDED`, 세 곳 재조회 확인. `run-bd65ddef2dc24b7c` ([결과](docs/evidence/real_run_result.json), [감사로그](docs/evidence/real_run_audit.jsonl)) |
@@ -59,7 +59,7 @@ uv run --offline python -m unittest discover -s tests -t .
 
 | 지표 | 산식 | 분모 | 가짜 도구 | 실제 서비스 |
 |---|---|---|---|---|
-| 시험 통과율 | 통과한 시험 수 / 실행한 시험 수 | 자동 시험 전체 | 88/88 | 해당 없음 |
+| 시험 통과율 | 통과한 시험 수 / 실행한 시험 수 | 자동 시험 전체 | 92/92 | 해당 없음 |
 | 시나리오 통과율 | 예상 상태와 외부 결과를 모두 만족한 시나리오 수 / 8 | T1~T8 (T5·T6의 하위 시험은 모두 통과해야 1건) | 8/8 | 5 / 8 (T1, T2, T4, T5, T7). T3·T6·T8은 실제 서비스에서 미실행 |
 | 기능 성공률 | `SUCCEEDED` 수 / 정상 승인 경로 시도 수 | 장애 주입 없는 승인 실행 | 산정하지 않음 | 3 / 3 |
 | 보상 성공률 | `COMPENSATED` 수 / 보상이 시작된 실행 수 | `COMPENSATING`을 거친 실행 | 산정하지 않음 | 1 / 1 |

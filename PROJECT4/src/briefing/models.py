@@ -97,6 +97,7 @@ class Briefing(BaseModel):
     source_errors: list[str] = Field(default_factory=list)
     market: list[str] = Field(default_factory=list)      # 시장 수치 (기준일 포함)
     events: list[Event] = Field(default_factory=list)    # 앞으로의 일정
+    filings: list[Event] = Field(default_factory=list)   # 상장사 주요 공시(DART)
     insight: Insight | None = None
 
 
