@@ -7,11 +7,21 @@
 RSS 수집 → 거르기 → LLM 분류·요약 → [사람 승인] → Sheets → Notion → Slack → 결과 확인
 ```
 
-## 현재 검증 상태 (2026-12-29)
+## 브리핑 구성 (2026-12-30 콘텐츠 개선)
+
+1 아침 주요 경제뉴스 · 2 부동산 · 3 금융권 단건(PEF·M&A·인사·규제) · 4 상장사 섹터 데일리 · 5 비상장사 섹터 데일리 ·
+6 모닝브리핑 수치 · 7 앞으로의 일정 · 8 오늘의 인사이트
+
+LangGraph 그래프, 사람 승인, 보상, 감사로그, 도구 계약은 그대로이고 출처·선별 규칙·분류·인사이트만 바꿨습니다.
+바꾼 이유, 출처 확인 결과, 한계는 [docs/content_upgrade.md](docs/content_upgrade.md)에 있습니다.
+발표 자료(`docs/presentation/`)는 개선 전 버전 기준입니다.
+
+## 현재 검증 상태 (2026-12-30)
 
 | 항목 | 상태 |
 |---|---|
-| 단위·시나리오 시험 76개 (가짜 도구) | 통과 ([출력](docs/evidence/unit_tests_20261230.txt), 팀원이 아닌 에이전트의 재현) |
+| 단위·시나리오 시험 87개 (가짜 도구) | 통과 ([출력](docs/evidence/unit_tests_20261230_v2.txt), 에이전트 실행) |
+| 콘텐츠 개선 후 실제 게시 | 2026-12-30 1회, 사람이 승인, 54건 ([감사로그](docs/evidence/real_run_v2_audit.jsonl)) |
 | 실제 PostgreSQL + 가짜 도구 연기 시험(smoke), 서버 재시작 후 재개 포함 | 2026-12-29 에이전트 실행 ([기록](docs/evidence/smoke_run.txt)) |
 | 예약 실행 1회 (가짜 도구) | 2026-12-29 에이전트 실행 ([감사로그](docs/evidence/smoke_audit.jsonl)) |
 | 실제 Google Sheets / Notion / Slack / LLM 실행 | 정상 게시 2회([수동](docs/evidence/real_run_result.json), [예약](docs/evidence/real_scheduled_run.json)), 보상 1회([기록](docs/evidence/real_failure_result.json)), 거절·중복·권한([기록](docs/evidence/real_reject_dup_auth.json)) |
@@ -29,6 +39,7 @@ RSS 수집 → 거르기 → LLM 분류·요약 → [사람 승인] → Sheets �
 | [docs/setup_accounts.md](docs/setup_accounts.md) | 세 서비스의 테스트 계정 준비 |
 | [docs/scenarios_plan.md](docs/scenarios_plan.md) | T1~T8 예상 결과 |
 | [report.md](report.md) | 시험 결과, 지표, 한계 |
+| [docs/content_upgrade.md](docs/content_upgrade.md) | 콘텐츠 개선 기록, 누적 분석 방법, `calendar.csv` 일정 입력 |
 | [contributions.md](contributions.md) | 기여 기록 |
 
 ## 1. 준비물
@@ -84,7 +95,7 @@ notepad .env
 uv run --offline python -m unittest discover -s tests -t .
 ```
 
-마지막에 `Ran 75 tests` 와 `OK`가 나오면 정상입니다. 중간의 `[FAULT 주입]` 문구는 의도한 실패 시험입니다.
+마지막에 `Ran 87 tests` 와 `OK`가 나오면 정상입니다. 중간의 `[FAULT 주입]` 문구는 의도한 실패 시험입니다.
 
 ## 4. 실행
 

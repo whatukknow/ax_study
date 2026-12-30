@@ -127,6 +127,7 @@ def parse_feed(data: bytes, source: Source) -> list[Article]:
             id=hashlib.sha256(url.encode()).hexdigest()[:16],
             source=source.name,
             official=source.official,
+            group=source.group,
             title=clean(fields.get("title", ""))[:300],
             url=url,
             summary=clean(fields.get("description") or fields.get("summary") or fields.get("content", ""))[:MAX_SUMMARY],

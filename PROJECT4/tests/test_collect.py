@@ -50,7 +50,8 @@ class FakeLLM:
 
 def group(ids, decision="MACRO", headline="제목", summary="요약", note="영향 시나리오"):
     return {"article_ids": ids, "decision": decision, "sector": "통화정책",
-            "headline": headline, "summary": summary, "market_note": note}
+            "headline": headline, "summary": summary, "market_note": note,
+            "importance": 3, "reason": "시험"}
 
 
 class ParseTest(unittest.TestCase):
@@ -163,7 +164,7 @@ class PipelineTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(official.items[0].sources), 2)  # 제목 중복도 출처로 남는다
 
     async def test_llm_exclusion_and_category_cap(self):
-        titles = ["금리", "환율", "물가", "고용", "수출", "수입", "재정", "가계부채", "부동산", "국채", "유가"]
+        titles = ["금리", "환율", "물가", "고용", "수출", "수입", "재정", "가계부채", "부동산", "국채", "유가", "통화", "증시"]
         feeds = {NEWS.url: rss(*(item(f"{t} 동향", f"https://a.test/{n}") for n, t in enumerate(titles)))}
 
         def answer(data):
@@ -171,8 +172,57 @@ class PipelineTest(unittest.IsolatedAsyncioTestCase):
                     + [group([a["id"]]) for a in data[1:]]}
 
         result = await self.run_pipeline(feeds, FakeLLM(answer))
-        self.assertEqual(len(result.items), pipeline.MAX_PER_CATEGORY)
+        self.assertEqual(len(result.items), pipeline.CAPS[Category.MACRO])  # 거시는 10건
         self.assertEqual(result.dropped, {"LLM 제외: 의견": 1, "분류별 한도 초과": 2})
+
+    async def test_brag_without_money_or_rule_is_dropped(self):
+        result = await self.run_pipeline({NEWS.url: rss(
+            item("○○식품, 신제품 라면 출시", "https://a.test/1"),
+            item("○○투자, 300억원 투자 유치 후 신제품 출시", "https://a.test/2"))})
+        self.assertEqual([i.headline for i in result.items], ["○○투자, 300억원 투자 유치 후 신제품 출시"])
+        self.assertEqual(result.dropped, {"홍보성(규칙)": 1})
+
+    async def test_approval_news_is_not_brag(self):
+        result = await self.run_pipeline({NEWS.url: rss(item("○○ 비만약 FDA 허가, 내년 출시 예정", "https://a.test/1"))})
+        self.assertEqual(result.dropped, {})
+
+    async def test_single_apartment_trade_is_dropped(self):
+        result = await self.run_pipeline({NEWS.url: rss(
+            item("중랑구 신내9진흥 전용 49.82㎡, 6억원 거래", "https://a.test/1"),
+            item("서울 아파트 거래량 27% 급감", "https://a.test/2"))})
+        self.assertEqual(result.dropped, {"단순 실거래": 1})
+
+    def test_same_issue_rules(self):
+        same = pipeline.same_issue
+        self.assertTrue(same("국민성장펀드, 올해 34.7조원 지원 승인…목표 초과",
+                             "국민성장펀드, 올해 34조7000억원 지원 결정…목표 초과"))
+        self.assertTrue(same("동부건설, SK하이닉스 용인 반도체 클러스터 공사 3,213억원 수주",
+                             "동부건설, SK하이닉스 용인 생산시설·변전소 공사 수주"))
+        self.assertTrue(same("국민성장펀드, 올해 34.7조원 지원 승인…연간 목표 초과", "국민성장펀드, 올해 34조7000억원 공급 결정"))
+        self.assertTrue(same("잠실주공5단지, 재건축초과이익 부담금 1조968억원 통지", "잠실주공5단지 재건축 부담금 예정액 1조원 넘어"))
+        self.assertFalse(same("국민성장펀드, 3개 사업 1조2500억원 지원 승인",
+                              "국민성장펀드, 올해 34.7조원 지원 승인…목표 초과"))
+
+    async def test_same_issue_across_sections_appears_once(self):
+        def split(data):
+            return {"groups": [group([data[0]["id"]], "MACRO", "미국 하원, 반도체 수출통제 법안 만장일치 가결"),
+                               group([data[1]["id"]], "DEAL", "美 하원, 반도체 수출통제 법안 가결")]}
+
+        result = await self.run_pipeline({NEWS.url: rss(item("법안 처리", "https://a.test/1"),
+                                                        item("의회 표결", "https://a.test/2"))}, FakeLLM(split))
+        self.assertEqual(len(result.items), 1)
+        self.assertEqual(result.dropped, {"같은 이슈 중복": 1})
+
+    async def test_unknown_sector_becomes_etc_and_sector_cap(self):
+        names = ["알파", "브라보", "찰리", "델타", "에코", "폭스"]
+
+        def unlisted(data):
+            return {"groups": [group([a["id"]], "UNLISTED", a["title"]) for a in data]}
+
+        result = await self.run_pipeline({NEWS.url: rss(
+            *(item(f"{n} 투자 유치", f"https://a.test/{k}") for k, n in enumerate(names)))}, FakeLLM(unlisted))
+        self.assertEqual({i.sector for i in result.items}, {"기타"})
+        self.assertEqual(len(result.items), pipeline.SECTOR_CAP[Category.UNLISTED])
 
     async def test_invalid_llm_output(self):
         feeds = {NEWS.url: rss(item("금리 동결", "https://a.test/1"))}

@@ -4,5 +4,6 @@ __pycache__/
 *.pyc
 data/
 logs/
+reports/
 secrets/
 *service-account*.json

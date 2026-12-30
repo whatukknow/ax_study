@@ -109,7 +109,8 @@ class OneGroupLLM:
     async def ainvoke(self, messages):
         ids = [a["id"] for a in json.loads(messages[1][1].split("\n", 1)[1])]
         return {"groups": [{"article_ids": ids, "decision": "MACRO", "sector": "통화정책",
-                            "headline": "가상 기준금리 결정", "summary": "가상 요약", "market_note": ""}]}
+                            "headline": "가상 기준금리 결정", "summary": "가상 요약", "market_note": "",
+                            "importance": 3, "reason": "시험"}]}
 
 
 class FakeServer:

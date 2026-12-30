@@ -34,7 +34,14 @@ def default_collect(llm_factory=None):
         from briefing.collect.pipeline import build_briefing, make_llm
 
         keywords = [word.strip() for word in env("WATCH_KEYWORDS").split(",") if word.strip()]
-        return await build_briefing(date, llm=(llm_factory or make_llm)(), watch_keywords=keywords)
+        from briefing.analysis import recent_history
+        from briefing.collect.market import market_lines
+
+        llm = (llm_factory or make_llm)()
+        return await build_briefing(date, llm=llm, watch_keywords=keywords,
+                                    analyst=llm, market=market_lines, history=recent_history(date),
+                                    log_path=ROOT / "logs" / "screening.jsonl",
+                                    calendar_path=ROOT / "calendar.csv")
 
     return collect
 

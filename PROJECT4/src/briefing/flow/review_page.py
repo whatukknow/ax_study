@@ -39,6 +39,12 @@ function show(run) {
     add(s, "small", "근거: " + item.evidence);
     item.sources.forEach(u => link(add(s, "div"), u));
   });
+  const b = run.briefing || {};
+  if (b.insight) {
+    add(out, "h3", "인사이트(게시 전 확인)"); add(out, "pre", JSON.stringify(b.insight, null, 2));
+  }
+  if ((b.market || []).length) { add(out, "h3", "시장 수치"); add(out, "pre", b.market.join("\\n")); }
+  if ((b.events || []).length) { add(out, "h3", "일정"); add(out, "pre", JSON.stringify(b.events, null, 2)); }
   const rest = {errors: run.errors, refs: run.refs, compensation: run.compensation, manual: run.manual};
   add(out, "h3", "결과"); add(out, "pre", JSON.stringify(rest, null, 2));
 }

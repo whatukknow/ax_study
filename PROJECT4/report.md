@@ -7,13 +7,14 @@
 - 수집 → LLM 분류 → 승인 → Sheets·Notion·Slack → 확인·보상의 흐름을 LangGraph로 구현했습니다.
 - 가짜 도구와 가짜 HTTP 응답으로 흐름의 판단을 확인했습니다.
 - 실제 Google Sheets, Notion, Slack, LLM으로 **정상 게시 2회**(수동 1, 예약 1), **Slack 실패 주입 후 보상 1회**, **거절·중복·권한 시험**을 확인했습니다.
-- 승인한 실행이 3번뿐이라 도입 효과는 말할 수 없습니다.
+- 승인한 실행이 4번뿐이라 도입 효과는 말할 수 없습니다.
 
 ## 2. 확인한 것
 
 | 확인 | 범위 | 결과 |
 |---|---|---|
-| 단위·시나리오 시험 | 가짜 도구·가짜 HTTP·가짜 LLM, 메모리 체크포인터 | 76개 중 76개 통과 (2026-12-30, [출력](docs/evidence/unit_tests_20261230.txt)) |
+| 단위·시나리오 시험 | 가짜 도구·가짜 HTTP·가짜 LLM, 메모리 체크포인터 | 87개 중 87개 통과 (2026-12-30, [출력](docs/evidence/unit_tests_20261230_v2.txt)) |
+| 콘텐츠 개선 후 실제 게시 | 수동 시작, 사람이 승인 화면에서 승인 | `SUCCEEDED`, 54건, 재시도·오류 없음. `run-e1760a47b239426d` ([감사로그](docs/evidence/real_run_v2_audit.jsonl), [개선 기록](docs/content_upgrade.md)) |
 | 연기 시험(smoke), 에이전트 실행 | **실제 PostgreSQL** + 가짜 수집기·도구 | 승인 `SUCCEEDED`, 거절 `REJECTED`, 401·409·중복, `COMPENSATED`, `MANUAL_REQUIRED` 확인. 대표 run_id `run-53b815c8310e458a` ([기록](docs/evidence/smoke_run.txt), [감사로그](docs/evidence/smoke_audit.jsonl)) |
 | 실제 서비스 3종: 정상 게시 | 수동 시작, 사람이 승인 화면에서 승인 | `SUCCEEDED`, 세 곳 재조회 확인. `run-bd65ddef2dc24b7c` ([결과](docs/evidence/real_run_result.json), [감사로그](docs/evidence/real_run_audit.jsonl)) |
 | 실제 서비스 3종: 보상 | `FAULT=slack_fail`, 승인 요청은 사용자 지시로 Claude가 전송 | `COMPENSATED`, Notion 휴지통·원장 `CANCELLED` 재조회 확인. `run-a9f9e585788f42d3` ([결과](docs/evidence/real_failure_result.json), [감사로그](docs/evidence/real_failure_audit.jsonl)) |
@@ -58,12 +59,12 @@ uv run --offline python -m unittest discover -s tests -t .
 
 | 지표 | 산식 | 분모 | 가짜 도구 | 실제 서비스 |
 |---|---|---|---|---|
-| 시험 통과율 | 통과한 시험 수 / 실행한 시험 수 | 자동 시험 전체 | 76/76 | 해당 없음 |
+| 시험 통과율 | 통과한 시험 수 / 실행한 시험 수 | 자동 시험 전체 | 87/87 | 해당 없음 |
 | 시나리오 통과율 | 예상 상태와 외부 결과를 모두 만족한 시나리오 수 / 8 | T1~T8 (T5·T6의 하위 시험은 모두 통과해야 1건) | 8/8 | 5 / 8 (T1, T2, T4, T5, T7). T3·T6·T8은 실제 서비스에서 미실행 |
-| 기능 성공률 | `SUCCEEDED` 수 / 정상 승인 경로 시도 수 | 장애 주입 없는 승인 실행 | 산정하지 않음 | 2 / 2 |
+| 기능 성공률 | `SUCCEEDED` 수 / 정상 승인 경로 시도 수 | 장애 주입 없는 승인 실행 | 산정하지 않음 | 3 / 3 |
 | 보상 성공률 | `COMPENSATED` 수 / 보상이 시작된 실행 수 | `COMPENSATING`을 거친 실행 | 산정하지 않음 | 1 / 1 |
-| 수동 개입률 | `MANUAL_REQUIRED` 수 / 승인한 실행 수 | 정상 실행과 주입 시험을 따로 | 산정하지 않음 | 정상 0 / 2, 주입 0 / 1 |
-| 중복 생성 | 같은 run_id로 2개 이상 생긴 객체 수 | 승인한 실행 | 산정하지 않음 | `______` 건 / 3 실행 (서비스 화면에서 눈으로 확인 후 기입) |
+| 수동 개입률 | `MANUAL_REQUIRED` 수 / 승인한 실행 수 | 정상 실행과 주입 시험을 따로 | 산정하지 않음 | 정상 0 / 3, 주입 0 / 1 |
+| 중복 생성 | 같은 run_id로 2개 이상 생긴 객체 수 | 승인한 실행 | 산정하지 않음 | `______` 건 / 4 실행 (서비스 화면에서 눈으로 확인 후 기입) |
 | 승인 전 쓰기 | 승인 기록보다 앞선 `execute` 줄 수 | 전체 실행 | 0 (T1, T2에서 확인) | 0 건 / 4 실행 |
 
 의도한 장애 시험은 기능 성공률에 섞지 않습니다.

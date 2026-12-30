@@ -1,0 +1,104 @@
+test_only_successful_runs_once_and_no_inference_on_little_data (tests.test_analysis.AnalysisTest.test_only_successful_runs_once_and_no_inference_on_little_data) ... ok
+test_atom_and_rdf (tests.test_collect.ParseTest.test_atom_and_rdf) ... ok
+test_bad_date_item_count_and_url_limits (tests.test_collect.ParseTest.test_bad_date_item_count_and_url_limits) ... ok
+test_korean_encodings (tests.test_collect.ParseTest.test_korean_encodings) ... ok
+test_many_leading_comments_are_fast (tests.test_collect.ParseTest.test_many_leading_comments_are_fast) ... ok
+test_rejects_dtd_and_oversize (tests.test_collect.ParseTest.test_rejects_dtd_and_oversize) ... ok
+test_rejects_dtd_hidden_by_double_bom (tests.test_collect.ParseTest.test_rejects_dtd_hidden_by_double_bom) ... ok
+test_rss_strips_html_and_bad_links (tests.test_collect.ParseTest.test_rss_strips_html_and_bad_links) ... ok
+test_unclosed_tags_are_fast (tests.test_collect.ParseTest.test_unclosed_tags_are_fast) ... ok
+test_advice_in_summary_is_excluded_and_links_removed (tests.test_collect.PipelineTest.test_advice_in_summary_is_excluded_and_links_removed) ... ok
+test_approval_news_is_not_brag (tests.test_collect.PipelineTest.test_approval_news_is_not_brag) ... ok
+test_brag_without_money_or_rule_is_dropped (tests.test_collect.PipelineTest.test_brag_without_money_or_rule_is_dropped) ... ok
+test_evidence_sources_and_watch_hits (tests.test_collect.PipelineTest.test_evidence_sources_and_watch_hits) ... ok
+test_invalid_llm_output (tests.test_collect.PipelineTest.test_invalid_llm_output) ... ok
+test_link_only_headline_is_invalid (tests.test_collect.PipelineTest.test_link_only_headline_is_invalid) ... ok
+test_llm_exclusion_and_category_cap (tests.test_collect.PipelineTest.test_llm_exclusion_and_category_cap) ... ok
+test_numbers_keep_titles_apart (tests.test_collect.PipelineTest.test_numbers_keep_titles_apart) ... ok
+test_official_not_crowded_out_of_candidate_cap (tests.test_collect.PipelineTest.test_official_not_crowded_out_of_candidate_cap) ... ok
+test_one_feed_failing (tests.test_collect.PipelineTest.test_one_feed_failing) ... ok
+test_representative_prefers_article_with_summary (tests.test_collect.PipelineTest.test_representative_prefers_article_with_summary) ... ok
+test_same_issue_across_sections_appears_once (tests.test_collect.PipelineTest.test_same_issue_across_sections_appears_once) ... ok
+test_same_issue_rules (tests.test_collect.PipelineTest.test_same_issue_rules) ... ok
+test_screening (tests.test_collect.PipelineTest.test_screening) ... ok
+test_single_apartment_trade_is_dropped (tests.test_collect.PipelineTest.test_single_apartment_trade_is_dropped) ... ok
+test_title_only_item_is_marked_and_model_summary_discarded (tests.test_collect.PipelineTest.test_title_only_item_is_marked_and_model_summary_discarded) ... ok
+test_unknown_sector_becomes_etc_and_sector_cap (tests.test_collect.PipelineTest.test_unknown_sector_becomes_etc_and_sector_cap) ... ok
+test_api_flow_and_auth (tests.test_flow.ApiTest.test_api_flow_and_auth) ... ok
+test_bad_llm_fault_goes_through_real_collector (tests.test_flow.ApiTest.test_bad_llm_fault_goes_through_real_collector) ... [FAULT 주입] 실패 주입이 켜져 있습니다: ['bad_llm']
+[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+ok
+test_unset_token_refuses (tests.test_flow.ApiTest.test_unset_token_refuses) ... ok
+test_audit_has_fields_and_no_secret (tests.test_flow.FlowTest.test_audit_has_fields_and_no_secret) ... ok
+test_concurrent_approvals_execute_once (tests.test_flow.FlowTest.test_concurrent_approvals_execute_once) ... ok
+test_crash_after_write_recovers_without_duplicate (tests.test_flow.FlowTest.test_crash_after_write_recovers_without_duplicate) ... ok
+test_crash_with_invisible_write_is_manual (tests.test_flow.FlowTest.test_crash_with_invisible_write_is_manual) ... ok
+test_first_step_failure_is_failed (tests.test_flow.FlowTest.test_first_step_failure_is_failed) ... ok
+test_lost_memory_checkpoint_is_failed (tests.test_flow.FlowTest.test_lost_memory_checkpoint_is_failed) ... ok
+test_partial_cleanup_failure_is_manual (tests.test_flow.FlowTest.test_partial_cleanup_failure_is_manual) ... ok
+test_partial_object_is_cleaned_then_rewritten (tests.test_flow.FlowTest.test_partial_object_is_cleaned_then_rewritten) ... ok
+test_saved_approval_is_resumed_after_restart (tests.test_flow.FlowTest.test_saved_approval_is_resumed_after_restart) ... ok
+test_verify_false_compensates_all (tests.test_flow.FlowTest.test_verify_false_compensates_all) ... ok
+test_verify_query_error_is_manual_and_keeps_objects (tests.test_flow.FlowTest.test_verify_query_error_is_manual_and_keeps_objects) ... ok
+test_zero_items_fails_without_writes (tests.test_flow.FlowTest.test_zero_items_fails_without_writes) ... ok
+test_mask_database_url (tests.test_flow.HelperTest.test_mask_database_url) ... ok
+test_next_run (tests.test_flow.HelperTest.test_next_run) ... ok
+test_unknown_fault_name_is_rejected (tests.test_flow.HelperTest.test_unknown_fault_name_is_rejected) ... ok
+test_lost_slack_response_is_found_by_marker (tests.test_flow.RealAdapterTest.test_lost_slack_response_is_found_by_marker) ... ok
+test_slack_failure_compensates_real_adapters (tests.test_flow.RealAdapterTest.test_slack_failure_compensates_real_adapters) ... [FAULT 주입] slack_fail
+ok
+test_success_creates_one_object_each (tests.test_flow.RealAdapterTest.test_success_creates_one_object_each) ... ok
+test_all_feeds_failed_publishes_nothing (tests.test_flow.RecoveryAndScheduleTest.test_all_feeds_failed_publishes_nothing) ... ok
+test_audit_masks_nested_values_and_targets (tests.test_flow.RecoveryAndScheduleTest.test_audit_masks_nested_values_and_targets) ... ok
+test_recover_uses_checkpoint_not_stored_status (tests.test_flow.RecoveryAndScheduleTest.test_recover_uses_checkpoint_not_stored_status) ... ok
+test_scheduler_runs_due_time_once (tests.test_flow.RecoveryAndScheduleTest.test_scheduler_runs_due_time_once) ... ok
+test_scheduler_skips_occurrence_missed_during_sleep (tests.test_flow.RecoveryAndScheduleTest.test_scheduler_skips_occurrence_missed_during_sleep) ... ok
+test_write_claimed_by_another_process_is_not_sent_again (tests.test_flow.RecoveryAndScheduleTest.test_write_claimed_by_another_process_is_not_sent_again) ... ok
+test_manual_calendar_keeps_only_coming_week (tests.test_insight.InsightTest.test_manual_calendar_keeps_only_coming_week) ... ok
+test_market_line_shows_change_and_date (tests.test_insight.InsightTest.test_market_line_shows_change_and_date) ... ok
+test_only_cited_and_allowed_claims_remain (tests.test_insight.InsightTest.test_only_cited_and_allowed_claims_remain) ... ok
+test_uncited_thesis_is_an_error (tests.test_insight.InsightTest.test_uncited_thesis_is_an_error) ... ok
+test_t1_success (tests.test_scenarios.ScenarioTest.test_t1_success) ... ok
+test_t2_reject (tests.test_scenarios.ScenarioTest.test_t2_reject) ... ok
+test_t3_bad_llm_output (tests.test_scenarios.ScenarioTest.test_t3_bad_llm_output) ... [FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+ok
+test_t4_same_event_twice (tests.test_scenarios.ScenarioTest.test_t4_same_event_twice) ... ok
+test_t5a_same_approval_again (tests.test_scenarios.ScenarioTest.test_t5a_same_approval_again) ... ok
+test_t5b_unauthorized_approval (tests.test_scenarios.ScenarioTest.test_t5b_unauthorized_approval) ... ok
+test_t6a_unknown_result_is_not_resent (tests.test_scenarios.ScenarioTest.test_t6a_unknown_result_is_not_resent) ... ok
+test_t6b_unknown_but_written_is_found (tests.test_scenarios.ScenarioTest.test_t6b_unknown_but_written_is_found) ... [FAULT 주입] notion_timeout_after_write
+ok
+test_t6c_retryable_error_is_bounded (tests.test_scenarios.ScenarioTest.test_t6c_retryable_error_is_bounded) ... ok
+test_t7_compensation_succeeds (tests.test_scenarios.ScenarioTest.test_t7_compensation_succeeds) ... [FAULT 주입] slack_fail
+ok
+test_t8_compensation_fails (tests.test_scenarios.ScenarioTest.test_t8_compensation_fails) ... [FAULT 주입] slack_fail
+[FAULT 주입] sheets_compensate_fail
+ok
+test_missing_config_names_variable (tests.test_tools.CommonTest.test_missing_config_names_variable) ... ok
+test_order (tests.test_tools.CommonTest.test_order) ... ok
+test_read_retries_are_bounded (tests.test_tools.CommonTest.test_read_retries_are_bounded) ... ok
+test_write_error_mapping_without_retry_or_leak (tests.test_tools.CommonTest.test_write_error_mapping_without_retry_or_leak) ... ok
+test_append_and_cleanup_failure_is_unknown (tests.test_tools.NotionTest.test_append_and_cleanup_failure_is_unknown) ... ok
+test_append_failure_trashes_page (tests.test_tools.NotionTest.test_append_failure_trashes_page) ... ok
+test_blocks_respect_limits (tests.test_tools.NotionTest.test_blocks_respect_limits) ... ok
+test_compensate_already_trashed (tests.test_tools.NotionTest.test_compensate_already_trashed) ... ok
+test_find_existing_malformed_listing_is_not_absence (tests.test_tools.NotionTest.test_find_existing_malformed_listing_is_not_absence) ... ok
+test_find_existing_paginates (tests.test_tools.NotionTest.test_find_existing_paginates) ... ok
+test_find_existing_rejects_partial_page (tests.test_tools.NotionTest.test_find_existing_rejects_partial_page) ... ok
+test_verify_needs_end_marker (tests.test_tools.NotionTest.test_verify_needs_end_marker) ... ok
+test_compensate_marks_cancelled (tests.test_tools.SheetsTest.test_compensate_marks_cancelled) ... ok
+test_execute_signs_jwt_and_appends_raw (tests.test_tools.SheetsTest.test_execute_signs_jwt_and_appends_raw) ... ok
+test_execute_escapes_and_adds_marker (tests.test_tools.SlackTest.test_execute_escapes_and_adds_marker) ... ok
+test_find_existing_never_guesses_absence (tests.test_tools.SlackTest.test_find_existing_never_guesses_absence) ... ok
+test_find_verify_compensate (tests.test_tools.SlackTest.test_find_verify_compensate) ... ok
+test_malformed_history_is_not_compensated (tests.test_tools.SlackTest.test_malformed_history_is_not_compensated) ... ok
+test_top_five_headlines (tests.test_tools.SlackTest.test_top_five_headlines) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 9.382s
+
+OK

@@ -44,8 +44,11 @@ def build_text(briefing: Briefing, notion_url: str) -> str:
     lines = [
         f"*금융 뉴스 브리핑 {escape(briefing.date)}*",
         f"거시경제 {counts[Category.MACRO]}건, 상장기업 {counts[Category.LISTED]}건, "
-        f"비상장기업 {counts[Category.UNLISTED]}건",
+        f"비상장기업 {counts[Category.UNLISTED]}건, 금융권 단건 {counts[Category.DEAL]}건, "
+        f"부동산 {counts[Category.REALESTATE]}건",
     ]
+    if briefing.insight:
+        lines.append(f"오늘의 테제: {escape(briefing.insight.thesis.text[:400])}")
     lines += [f"- {escape(item.headline[:150])}" for item in briefing.items[:5]]
     lines.append(f"<{escape(notion_url)}|Notion 보고서 열기>")
     lines.append("교육용 자료이며 투자 권유가 아닙니다.")
