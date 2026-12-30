@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from briefing.collect.openapi import dart_filings, korea_lines, release_calendar
 
-NO_KEYS = {"ECOS_API_KEY": "", "DATA_GO_KR_KEY": "", "DART_API_KEY": "", "FRED_API_KEY": ""}
+NO_KEYS = {"ECOS_API_KEY": "", "DATA_GO_KR_KEY": "", "DATA_GO_KR_GOLD_KEY": "", "DART_API_KEY": "", "FRED_API_KEY": ""}
 
 
 def server(answers):

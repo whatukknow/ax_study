@@ -2,6 +2,7 @@
 
 - ECOS_API_KEY   한국은행: 국고채 3·10년, 원/달러 매매기준율, 기준금리
 - DATA_GO_KR_KEY 공공데이터포털(금융위원회): 코스피, 코스닥, KRX 금시장 금 시세 (영업일 하루 뒤 갱신)
+- DATA_GO_KR_GOLD_KEY (선택) 금 시세 키가 위와 다를 때만
 - DART_API_KEY   금융감독원: 상장사 주요 공시
 - FRED_API_KEY   세인트루이스 연은: 미국 주요 경제지표 발표 예정일
 
@@ -82,8 +83,7 @@ async def korea_lines(today: str, fetcher=None) -> list[str]:
         rows = (await _json(url, fetcher))["StatisticSearch"]["row"]
         return _line(name, is_rate, [(r["TIME"], float(r["DATA_VALUE"])) for r in rows])
 
-    async def portal(url, name, params, pick):
-        key = env("DATA_GO_KR_KEY")
+    async def portal(url, name, params, pick, key):
         key = key if "%" in key else quote(key, safe="")  # 인코딩된 키를 넣었으면 그대로
         query = urlencode({"resultType": "json", "numOfRows": 100, "beginBasDt": start, **params})
         rows = [r for r in _items(await _json(f"{url}?serviceKey={key}&{query}", fetcher)) if pick(r)]
@@ -93,8 +93,11 @@ async def korea_lines(today: str, fetcher=None) -> list[str]:
         jobs += [_safe(name, ecos(table, item, name, is_rate)) for table, item, name, is_rate in ECOS_SERIES]
     if env("DATA_GO_KR_KEY"):
         for index in ("코스피", "코스닥"):
-            jobs.append(_safe(index, portal(INDEX, index, {"idxNm": index}, lambda r, i=index: r.get("idxNm") == i)))
-        jobs.append(_safe("금(원/g)", portal(GOLD, "금(원/g)", {}, lambda r: "1kg" in r.get("itmsNm", ""))))
+            jobs.append(_safe(index, portal(INDEX, index, {"idxNm": index}, lambda r, i=index: r.get("idxNm") == i,
+                                            env("DATA_GO_KR_KEY"))))
+    gold_key = env("DATA_GO_KR_GOLD_KEY") or env("DATA_GO_KR_KEY")  # 서비스마다 키가 다를 때
+    if gold_key:
+        jobs.append(_safe("금(원/g)", portal(GOLD, "금(원/g)", {}, lambda r: "1kg" in r.get("itmsNm", ""), gold_key)))
     return list(await asyncio.gather(*jobs))
 
 

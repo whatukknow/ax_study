@@ -163,5 +163,5 @@ sector, headline, summary, market_note, evidence, score, links, updated_at`. 탭
 | `FRED_API_KEY` | FRED | 앞으로 14일의 미국 주요 지표 발표일 |
 
 키가 없으면 해당 항목만 건너뛴다. 코드는 `collect/openapi.py`. 2026-12-30 실제 키 확인 결과:
-ECOS 4개 항목·코스피·코스닥·DART(15건)는 정상. 금 시세는 403(일반상품시세정보 활용신청 직후, 권한 반영 대기로 추정).
+ECOS 4개 항목·코스피·코스닥·DART(15건)는 정상. 금 시세도 활용신청 뒤 정상(처음에는 403이었고 잠시 뒤 반영됨).
 FRED 발표 일정은 0건(주요 지표의 2027년 일정이 아직 올라와 있지 않음 — 올라온 뒤 확인 필요).
