@@ -236,6 +236,12 @@ class NotionTest(Base):
 
 
 class SlackTest(Base):
+    async def test_top_five_headlines(self):
+        fake = Fake(lambda request: {"ok": True, "ts": "1.2"})
+        refs = {"notion": ExternalRef(id="p", url="https://notion.so/p")}
+        await SlackStep(fake.transport).execute("r1", briefing(7), refs)
+        text = json.loads(fake.requests[0].content)["text"]
+        self.assertEqual(text.count("\n- "), 5)
     async def test_execute_escapes_and_adds_marker(self):
         fake = Fake(lambda request: {"ok": True, "ts": "1.2"})
         refs = {"notion": ExternalRef(id="p", url="https://notion.so/p")}

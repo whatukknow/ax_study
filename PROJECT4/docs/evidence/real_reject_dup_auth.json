@@ -1,0 +1,114 @@
+[
+  {
+    "case": "T2 start",
+    "request": "POST /v1/runs",
+    "body": {
+      "slot": "rej1"
+    },
+    "http": 200,
+    "run_id": "run-528e382b9ab8448d",
+    "status": "WAITING_APPROVAL",
+    "duplicate": false,
+    "completed": [],
+    "refs": {}
+  },
+  {
+    "case": "T4 same event again",
+    "request": "POST /v1/runs",
+    "body": {
+      "slot": "rej1"
+    },
+    "http": 200,
+    "run_id": "run-528e382b9ab8448d",
+    "status": "WAITING_APPROVAL",
+    "duplicate": true,
+    "completed": [],
+    "refs": {}
+  },
+  {
+    "case": "T5-b no token",
+    "request": "POST /v1/runs/run-528e382b9ab8448d/approval",
+    "body": {
+      "action": "APPROVE"
+    },
+    "http": 401,
+    "detail": "승인 토큰이 올바르지 않습니다."
+  },
+  {
+    "case": "T5-b wrong token",
+    "request": "POST /v1/runs/run-528e382b9ab8448d/approval",
+    "body": {
+      "action": "APPROVE"
+    },
+    "http": 401,
+    "detail": "승인 토큰이 올바르지 않습니다."
+  },
+  {
+    "case": "T5-b still waiting",
+    "request": "GET /v1/runs/run-528e382b9ab8448d",
+    "body": null,
+    "http": 200,
+    "run_id": "run-528e382b9ab8448d",
+    "status": "WAITING_APPROVAL",
+    "completed": [],
+    "refs": {}
+  },
+  {
+    "case": "invalid input",
+    "request": "POST /v1/runs",
+    "body": {
+      "slot": "bad slot!"
+    },
+    "http": 422,
+    "detail": [
+      {
+        "type": "string_pattern_mismatch",
+        "loc": [
+          "body",
+          "slot"
+        ],
+        "msg": "String should match pattern '^[A-Za-z0-9_-]{0,20}$'",
+        "input": "bad slot!",
+        "ctx": {
+          "pattern": "^[A-Za-z0-9_-]{0,20}$"
+        }
+      }
+    ]
+  },
+  {
+    "case": "T2 reject",
+    "request": "POST /v1/runs/run-528e382b9ab8448d/approval",
+    "body": {
+      "action": "REJECT",
+      "comment": "시험: 사용자 지시로 Claude가 거절 요청 전송"
+    },
+    "http": 200,
+    "run_id": "run-528e382b9ab8448d",
+    "status": "REJECTED",
+    "duplicate": false,
+    "completed": [],
+    "refs": {}
+  },
+  {
+    "case": "T5-a same decision again",
+    "request": "POST /v1/runs/run-528e382b9ab8448d/approval",
+    "body": {
+      "action": "REJECT"
+    },
+    "http": 200,
+    "run_id": "run-528e382b9ab8448d",
+    "status": "REJECTED",
+    "duplicate": true,
+    "completed": [],
+    "refs": {}
+  },
+  {
+    "case": "T5-a opposite decision",
+    "request": "POST /v1/runs/run-528e382b9ab8448d/approval",
+    "body": {
+      "action": "APPROVE"
+    },
+    "http": 409,
+    "detail": "이미 REJECT로 처리된 실행입니다."
+  }
+]

@@ -1,0 +1,18 @@
+# 2026-12-30 실행: uv run --offline python -m unittest discover -s tests -t . (제목 5개 수정 후, 76개)
+....................[FAULT 주입] 실패 주입이 켜져 있습니다: ['bad_llm']
+[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+..................[FAULT 주입] slack_fail
+..........[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+[FAULT 주입] bad_llm
+.....[FAULT 주입] notion_timeout_after_write
+..[FAULT 주입] slack_fail
+.[FAULT 주입] slack_fail
+[FAULT 주입] sheets_compensate_fail
+....................
+----------------------------------------------------------------------
+Ran 76 tests in 21.896s
+
+OK

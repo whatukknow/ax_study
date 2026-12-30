@@ -317,7 +317,7 @@
   "refs": {
     "sheets": {
       "id": "run-bd65ddef2dc24b7c",
-      "url": "https://docs.google.com/spreadsheets/d/<SHEET_ID>"
+      "url": "<SHEET_ID>"
     },
     "notion": {
       "id": "<NOTION_ID>",

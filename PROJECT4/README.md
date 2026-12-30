@@ -11,11 +11,11 @@ RSS 수집 → 거르기 → LLM 분류·요약 → [사람 승인] → Sheets �
 
 | 항목 | 상태 |
 |---|---|
-| 단위·시나리오 시험 75개 (가짜 도구) | 통과 ([출력](docs/evidence/unit_tests.txt), 팀원이 아닌 에이전트의 재현) |
+| 단위·시나리오 시험 76개 (가짜 도구) | 통과 ([출력](docs/evidence/unit_tests_20261230.txt), 팀원이 아닌 에이전트의 재현) |
 | 실제 PostgreSQL + 가짜 도구 연기 시험(smoke), 서버 재시작 후 재개 포함 | 2026-12-29 에이전트 실행 ([기록](docs/evidence/smoke_run.txt)) |
 | 예약 실행 1회 (가짜 도구) | 2026-12-29 에이전트 실행 ([감사로그](docs/evidence/smoke_audit.jsonl)) |
-| 실제 Google Sheets / Notion / Slack / LLM 실행 | 2026-12-29 정상 게시 1회([기록](docs/evidence/real_run_result.json)), Slack 실패 주입 후 보상 1회([기록](docs/evidence/real_failure_result.json)) |
-| 실제 서비스를 연결한 예약 실행 | **아직 없음** |
+| 실제 Google Sheets / Notion / Slack / LLM 실행 | 정상 게시 2회([수동](docs/evidence/real_run_result.json), [예약](docs/evidence/real_scheduled_run.json)), 보상 1회([기록](docs/evidence/real_failure_result.json)), 거절·중복·권한([기록](docs/evidence/real_reject_dup_auth.json)) |
+| 실제 서비스를 연결한 예약 실행 | 2026-12-30 1회 ([감사로그](docs/evidence/real_scheduled_audit.jsonl)) |
 
 자세한 내용은 [report.md](report.md)를 보세요.
 

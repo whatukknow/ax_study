@@ -1,0 +1,13 @@
+{"ts": "2026-12-30T09:19:25.279+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "trigger", "operation": "manual", "result": "created", "transition": "->RECEIVED"}
+{"ts": "2026-12-30T09:20:02.244+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "collect", "operation": "build_briefing", "result": "items=17", "collected": 435, "dropped": {"중복 URL": 1, "기간 밖": 248, "광고성": 2, "후보 한도 초과": 124, "LLM 제외: 금융 무관": 21, "LLM 제외: 사실 아님": 2, "LLM 제외: 의견": 4, "분류별 한도 초과": 16}, "source_errors": [], "duration_ms": 36933}
+{"ts": "2026-12-30T09:20:02.272+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "validate", "transition": "RECEIVED->VALIDATED"}
+{"ts": "2026-12-30T09:20:02.287+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "plan", "transition": "VALIDATED->PLANNED"}
+{"ts": "2026-12-30T09:20:02.301+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "gate", "transition": "PLANNED->WAITING_APPROVAL"}
+{"ts": "2026-12-30T09:20:02.362+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "trigger", "operation": "manual", "result": "duplicate"}
+{"ts": "2026-12-30T09:20:02.390+09:00", "run_id": "", "event_key": "", "node": "auth", "operation": "POST /v1/runs/run-528e382b9ab8448d/approval", "result": "unauthorized"}
+{"ts": "2026-12-30T09:20:02.424+09:00", "run_id": "", "event_key": "", "node": "auth", "operation": "POST /v1/runs/run-528e382b9ab8448d/approval", "result": "unauthorized"}
+{"ts": "2026-12-30T09:20:02.508+09:00", "run_id": "", "event_key": "", "node": "input", "operation": "POST /v1/runs", "result": "rejected", "fields": ["body.slot"]}
+{"ts": "2026-12-30T09:20:02.556+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "approval", "decision": "REJECT", "approver": "student"}
+{"ts": "2026-12-30T09:20:02.556+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "briefing:2026-12-30:rej1", "node": "approval", "transition": "WAITING_APPROVAL->REJECTED"}
+{"ts": "2026-12-30T09:20:02.602+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "", "node": "approval", "decision": "REJECT", "approver": "student", "result": "duplicate_ignored"}
+{"ts": "2026-12-30T09:20:02.630+09:00", "run_id": "run-528e382b9ab8448d", "event_key": "", "node": "approval", "decision": "APPROVE", "approver": "student", "result": "refused: 이전 결정과 다름"}

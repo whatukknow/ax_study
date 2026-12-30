@@ -177,7 +177,7 @@ flowchart LR
 ## 9. 도구 계약
 
 공통 메서드: `find_existing`, `execute`, `verify`, `compensate`, `is_compensated` (접근 점검용 `check_access`).
-실행 순서는 Sheets → Notion → Slack입니다. 아래 내용은 코드 기준입니다. **실제 서비스에서는 정상 게시와 Slack 실패 보상(2026-12-29)만 확인했고**, 나머지 경로는 확인하지 않았습니다.
+실행 순서는 Sheets → Notion → Slack입니다. 아래 내용은 코드 기준입니다. **실제 서비스에서는 T1, T2, T4, T5, T7 경로를 확인했고**, T3·T6·T8 경로는 가짜 도구로만 확인했습니다.
 
 ### 9-1. Google Sheets (원장)
 
@@ -223,7 +223,7 @@ flowchart LR
 | 권한 범위 | `chat:write`, `channels:history`(비공개 채널은 `groups:history`). 봇을 채널에 초대해야 함 |
 | 입력 | 브리핑, Notion 보고서 주소, 채널 ID |
 | 출력 | 메시지 `ts` |
-| 메시지 내용 | 날짜, 분류별 건수, 제목 3건, Notion 링크, 교육용 안내, 마지막 줄 `run: <run_id>` |
+| 메시지 내용 | 날짜, 분류별 건수, 제목 5건, Notion 링크, 교육용 안내, 마지막 줄 `run: <run_id>` |
 | 변경 전 상태 | 해당 표식의 봇 메시지 없음 |
 | 쓰기 | `chat.postMessage` 1번 |
 | 성공 확인 | `conversations.history`에서 `ts`가 있고 삭제 표시가 아닌지 |

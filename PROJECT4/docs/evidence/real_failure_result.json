@@ -391,7 +391,7 @@
   "refs": {
     "sheets": {
       "id": "run-a9f9e585788f42d3",
-      "url": "https://docs.google.com/spreadsheets/d/<SHEET_ID>"
+      "url": "<SHEET_ID>"
     },
     "notion": {
       "id": "<NOTION_ID>",

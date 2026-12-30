@@ -132,7 +132,7 @@ h3 { font-size: 30px; margin-bottom: 10px; color: #1f5f99; }
     <li>같은 승인 다시 보내기 → 중복 생성 없음</li>
     <li>Slack 실패를 일부러 주입 → <b>COMPENSATED</b></li>
   </ol>
-  <div class="key">실제 테스트 계정으로 <b>게시 성공 1회, 보상 1회</b>를 확인했습니다. 시연이 어려우면 <b>가짜 도구 자동 시험</b>으로 보여 줍니다.</div>
+  <div class="key">실제 테스트 계정으로 <b>게시 성공 2회(예약 1회 포함), 보상 1회</b>를 확인했습니다. 시연이 어려우면 <b>가짜 도구 자동 시험</b>으로 보여 줍니다.</div>
   <span class="num">7</span>
 </section>
 
@@ -140,14 +140,14 @@ h3 { font-size: 30px; margin-bottom: 10px; color: #1f5f99; }
   <h2>7. 결과: 확인한 것과 아직인 것</h2>
   <table>
     <tr><th>확인 항목</th><th style="width:420px">결과</th></tr>
-    <tr><td>단위 테스트 (가짜 서비스)</td><td><b>75 / 75 통과</b></td></tr>
+    <tr><td>단위 테스트 (가짜 서비스)</td><td><b>76 / 76 통과</b></td></tr>
     <tr><td>재시작 후 이어하기 (실제 PostgreSQL + 가짜 도구)</td><td><b>성공</b></td></tr>
     <tr><td>T1~T8 시나리오 (가짜 도구)</td><td><b>자동 시험 통과</b></td></tr>
-    <tr><td>실제 Sheets · Notion · Slack 정상 게시</td><td><b>1 / 1 성공</b></td></tr>
+    <tr><td>실제 Sheets · Notion · Slack 정상 게시</td><td><b>2 / 2 성공</b></td></tr>
     <tr><td>실제 서비스 보상 (Slack 실패 주입)</td><td><b>1 / 1 성공</b></td></tr>
-    <tr><td>실제 LLM 분류·요약 (2회)</td><td>17·22건 생성, <span class="blank">정확도 미측정</span></td></tr>
-    <tr><td>예약 실행 1회</td><td>가짜 도구로 확인, <span class="blank">실제 서비스는 측정 전</span></td></tr>
-    <tr><td>자동 처리 시간 (2회) / 비용</td><td>약 49초 / <span class="blank">측정 전</span></td></tr>
+    <tr><td>실제 LLM 분류·요약 (3회)</td><td>17·22·18건 생성, <span class="blank">정확도 미측정</span></td></tr>
+    <tr><td>실제 예약 실행 · 거절 · 중복 · 권한</td><td><b>확인 (T1·T2·T4·T5)</b></td></tr>
+    <tr><td>자동 처리 시간 (3회) / 비용</td><td>35~49초 / <span class="blank">측정 전</span></td></tr>
   </table>
   <p class="note">가짜 도구 결과는 흐름의 판단을 확인한 것이며, 실제 연동의 증거는 아닙니다.</p>
   <span class="num">8</span>
@@ -159,7 +159,7 @@ h3 { font-size: 30px; margin-bottom: 10px; color: #1f5f99; }
     <div>
       <h3>한계</h3>
       <ul>
-        <li>실제 실행은 2번뿐, 실제 예약 실행 전</li>
+        <li>승인한 실제 실행 3번뿐, T3·T6·T8은 가짜 도구만</li>
         <li>기사 상당수는 제목만 확인 (17건 중 12건)</li>
         <li>신문 출처가 한국경제 1곳뿐이라 "복수 매체" 확인이 사실상 안 됨</li>
         <li>서버 1개 전제, 정확히 한 번 실행은 보장 못 함</li>
@@ -169,8 +169,7 @@ h3 { font-size: 30px; margin-bottom: 10px; color: #1f5f99; }
     <div>
       <h3>다음 단계</h3>
       <ol>
-        <li>실제 T2·T4·T5 증빙</li>
-        <li>실제 서비스 예약 실행 1회 기록</li>
+        <li>T3·T6·T8 실제 증빙</li>
         <li>신문 출처 추가</li>
         <li>비용·요약 정확도 측정</li>
       </ol>

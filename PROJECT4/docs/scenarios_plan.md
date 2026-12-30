@@ -1,7 +1,7 @@
 # T1~T8 시험 계획 (실행 전에 확정한 예상 결과)
 
 자동 시험: `uv run --offline python -m unittest tests.test_scenarios`
-자동 시험은 가짜 도구를 쓴다. 실제 서비스 증빙은 T7과 T1의 일부(수동 시작)만 있다. **T2, T4, T5와 예약 실행은 대기.** (예상 결과 열은 시험 전 그대로다.)
+자동 시험은 가짜 도구를 쓴다. 실제 서비스 증빙: T1, T2, T4, T5, T7. **T3, T6, T8은 가짜 도구 시험만 있다.** (예상 결과 열은 시험 전 그대로다.)
 
 ## 판정 규칙
 
@@ -20,12 +20,12 @@
 
 | ID | 입력 / 주입 | 예상 상태 | 예상 외부 변경 | 보상 | 실제 서비스 증빙 | 실패 주입(FAULT) |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 예약 실행 → 승인 | WAITING_APPROVAL → SUCCEEDED | 원장 1행, Notion 1쪽, Slack 1건 | 없음 | 일부 (수동 시작, `run-bd65ddef2dc24b7c`) | 없음 |
-| T2 | 실행 → 거절 | REJECTED | 없음 | 없음 | 대기 | 없음 |
+| T1 | 예약 실행 → 승인 | WAITING_APPROVAL → SUCCEEDED | 원장 1행, Notion 1쪽, Slack 1건 | 없음 | 통과 (예약, `run-30f509aa011042f8`) | 없음 |
+| T2 | 실행 → 거절 | REJECTED | 없음 | 없음 | 통과 (`run-528e382b9ab8448d`) | 없음 |
 | T3 | 허용 값 밖의 LLM 출력(수집은 실제, 검증 실패 시 2번 재시도 후 종료) | FAILED | 없음 | 없음 | 주입 허용 | `bad_llm` |
-| T4 | 같은 날짜(같은 event_key) 재실행 | 기존 run_id 반환 | 추가 생성 없음 | 없음 | 대기 (T1 실행 재사용) | 없음 |
-| T5-a | 같은 승인 재전송 / 반대 결정 | 200 duplicate / 409 | 추가 생성 없음 | 없음 | 대기 (T1 실행 재사용) | 없음 |
-| T5-b | 토큰 없음·틀린 토큰 | 401, WAITING_APPROVAL 유지 | 없음 | 없음 | 대기 | 없음 |
+| T4 | 같은 날짜(같은 event_key) 재실행 | 기존 run_id 반환 | 추가 생성 없음 | 없음 | 통과 | 없음 |
+| T5-a | 같은 승인 재전송 / 반대 결정 | 200 duplicate / 409 | 추가 생성 없음 | 없음 | 통과 (`run-30f509aa011042f8`) | 없음 |
+| T5-b | 토큰 없음·틀린 토큰 | 401, WAITING_APPROVAL 유지 | 없음 | 없음 | 통과 (`run-528e382b9ab8448d`) | 없음 |
 | T6-a | Notion timeout(요청 미반영) | MANUAL_REQUIRED | 원장 1행만 남음, Slack 없음 | 자동 보상 안 함 | 주입 허용 | `notion_timeout` |
 | T6-b | Notion 쓰기 성공 후 응답 유실 | SUCCEEDED | 각 1건(중복 없음) | 없음 | 주입 허용 | `notion_timeout_after_write` |
 | T6-c | Notion 일시 오류 반복 | COMPENSATED (Notion 3회 시도) | 원장 행 CANCELLED | Sheets | 주입 허용 | `notion_retryable` |

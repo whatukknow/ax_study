@@ -1,0 +1,387 @@
+{
+  "run": {
+    "run_id": "run-30f509aa011042f8",
+    "event_key": "briefing:2026-12-30",
+    "date": "2026-12-30",
+    "status": "SUCCEEDED",
+    "briefing": {
+      "date": "2026-12-30",
+      "items": [
+        {
+          "category": "LISTED",
+          "sector": "식품·유통",
+          "headline": "동원 김남정 회장, AI 직원과 협업할 역량의 중요성 강조",
+          "summary": "[제목만 확인] 동원 김남정 회장, AI 직원과 협업할 역량의 중요성 강조",
+          "market_note": "기업의 AI 활용과 인력 운영 방향은 생산성 및 사업 기대에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612309917i"
+          ],
+          "article_ids": [
+            "d9c496dab645b77a"
+          ],
+          "watch_hits": [
+            "AI"
+          ]
+        },
+        {
+          "category": "LISTED",
+          "sector": "인공지능",
+          "headline": "메타 AI 수장, 인간을 두고 발언해 논란",
+          "summary": "[제목만 확인] 메타 AI 수장, 인간을 두고 발언해 논란",
+          "market_note": "AI 사업 책임자의 발언은 기업 이미지와 투자심리에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612309920H"
+          ],
+          "article_ids": [
+            "0370ce75c8e28260"
+          ],
+          "watch_hits": [
+            "AI"
+          ]
+        },
+        {
+          "category": "LISTED",
+          "sector": "반도체·인공지능",
+          "headline": "엔비디아, 오픈AI에 맞서 내년 초대형 AI 출시",
+          "summary": "[제목만 확인] 엔비디아, 오픈AI에 맞서 내년 초대형 AI 출시",
+          "market_note": "신제품 출시 계획은 AI 경쟁력과 성장 기대에 영향을 줄 수 있으며, 실제 성능과 시장 수요가 관건이다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026122991031"
+          ],
+          "article_ids": [
+            "85c1600a9e22a66d"
+          ],
+          "watch_hits": [
+            "AI"
+          ]
+        },
+        {
+          "category": "LISTED",
+          "sector": "여행·숙박 플랫폼",
+          "headline": "에어비앤비에 이어 부킹닷컴도 중국 호텔 예약시장에서 물러나",
+          "summary": "[제목만 확인] 에어비앤비에 이어 부킹닷컴도 중국 호텔 예약시장에서 물러나",
+          "market_note": "중국 사업 변화가 관련 플랫폼의 실적 기대에 영향을 줄 수 있으며, 관련 기업 주가 변동성으로 이어질 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612299538i"
+          ],
+          "article_ids": [
+            "652ae82f51867209"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "LISTED",
+          "sector": "반도체",
+          "headline": "삼성전자 주주환원 확대와 HBM 1위 탈환 기대…목표가 32만원",
+          "summary": "[제목만 확인] 삼성전자 주주환원 확대와 HBM 1위 탈환 기대…목표가 32만원",
+          "market_note": "주주환원 및 HBM 사업에 대한 기대는 투자심리와 주가에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026123098826"
+          ],
+          "article_ids": [
+            "1b59af91e4f1793b"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "LISTED",
+          "sector": "반도체",
+          "headline": "증권가, 삼성전자 목표주가 29%·SK하이닉스 37% 하향",
+          "summary": "[제목만 확인] 증권가, 삼성전자 목표주가 29%·SK하이닉스 37% 하향",
+          "market_note": "목표주가 하향은 투자심리에 부담을 줄 수 있지만, 실제 주가 반응은 시장 상황에 따라 달라질 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612309814i"
+          ],
+          "article_ids": [
+            "b4d969249f417aeb"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "LISTED",
+          "sector": "가상자산 거래소",
+          "headline": "크리스마스에 코인베이스 해킹…8600만달러 피해 보도",
+          "summary": "[제목만 확인] 크리스마스에 코인베이스 해킹…8600만달러 피해 보도",
+          "market_note": "보안 사고는 거래소 신뢰와 가상자산 시장 심리에 영향을 줄 수 있으며, 관련 기업 주가 변동성을 키울 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612309903i"
+          ],
+          "article_ids": [
+            "5c8dd11d228f8ead"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "LISTED",
+          "sector": "반도체",
+          "headline": "SK하이닉스 목표가 190만원으로 하향…중국 데이터센터 증설 차질 영향",
+          "summary": "[제목만 확인] SK하이닉스 목표가 190만원으로 하향…중국 데이터센터 증설 차질 영향",
+          "market_note": "중국 데이터센터 투자 차질 우려는 반도체 수요 기대와 관련 기업 주가에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026123098486"
+          ],
+          "article_ids": [
+            "58d0a3bc78e62a8a"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "MACRO",
+          "sector": "국제 무역",
+          "headline": "미국 반도체 수출규제 속 중국, 미국산 대두 70만t 구매",
+          "summary": "[제목만 확인] 미국 반도체 수출규제 속 중국, 미국산 대두 70만t 구매",
+          "market_note": "미중 무역 흐름은 원자재·농산물 가격과 환율 기대에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612309878i"
+          ],
+          "article_ids": [
+            "f6258019e946d3a6"
+          ],
+          "watch_hits": [
+            "반도체"
+          ]
+        },
+        {
+          "category": "MACRO",
+          "sector": "금융시장",
+          "headline": "AI 규제와 금리 상승에 뉴욕증시 하락…반도체지수 1.94%↓",
+          "summary": "[제목만 확인] AI 규제와 금리 상승에 뉴욕증시 하락…반도체지수 1.94%↓",
+          "market_note": "금리 상승은 주식의 할인율 부담을 높일 수 있고, 규제 우려는 AI·반도체 관련 종목의 투자심리에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026123097136"
+          ],
+          "article_ids": [
+            "4a7fee0373819d97"
+          ],
+          "watch_hits": [
+            "AI",
+            "반도체"
+          ]
+        },
+        {
+          "category": "MACRO",
+          "sector": "통화정책",
+          "headline": "한국은행 금융통화위원회 2026년 제24차 의사록 공개",
+          "summary": "한국은행이 2026년 12월 10일 열린 금융통화위원회 제24차 의사록을 공개했다.",
+          "market_note": "의사록의 정책 논의 내용은 향후 금리 기대에 영향을 줄 수 있으며, 금리 기대 변화는 채권·환율 시장에도 반영될 수 있다.",
+          "evidence": "OFFICIAL",
+          "sources": [
+            "https://www.bok.or.kr/portal/bbs/P0000559/view.do?nttId=11068166&menuNo=200690"
+          ],
+          "article_ids": [
+            "24a251c29c0c7e44"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "MACRO",
+          "sector": "금융 규제",
+          "headline": "미 당국, 지역사회 재투자법 규정의 연간 자산 규모 기준 발표",
+          "summary": "[제목만 확인] 미 당국, 지역사회 재투자법 규정의 연간 자산 규모 기준 발표",
+          "market_note": "은행 규제 기준의 변화는 금융기관의 규제 대응과 대출 여건에 영향을 줄 수 있다.",
+          "evidence": "OFFICIAL",
+          "sources": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm"
+          ],
+          "article_ids": [
+            "3bbc8e24ac684060"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "MACRO",
+          "sector": "금리",
+          "headline": "2026년 11월 은행 수신·대출 금리 모두 상승",
+          "summary": "11월 신규취급액 기준 예금은행 저축성수신금리는 3.73%로 전월보다 0.11%포인트, 대출금리는 4.83%로 0.19%포인트 상승했다. 잔액 기준 총수신금리는 2.45%, 총대출금리는 4.66%로 각각 전월보다 0.09%포인트, 0.10%포인트 올랐다.",
+          "market_note": "은행 금리 상승은 차입 비용과 예금 수익 여건에 영향을 줄 수 있으며, 금리 기대 변화는 채권시장에도 반영될 수 있다.",
+          "evidence": "OFFICIAL",
+          "sources": [
+            "https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068264&menuNo=200690"
+          ],
+          "article_ids": [
+            "c4b2dc46c81d96d7"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "MACRO",
+          "sector": "경기",
+          "headline": "12월 제조업·비제조업 기업심리지수와 경제심리지수 하락",
+          "summary": "12월 제조업 기업심리지수는 전월보다 4.0포인트 하락한 100.8, 비제조업은 1.9포인트 하락한 100.6을 기록했다. 경제심리지수는 2.2포인트 하락한 97.7이었다.",
+          "market_note": "기업 및 경제 심리의 하락은 경기 기대와 금리 전망에 영향을 줄 수 있다.",
+          "evidence": "OFFICIAL",
+          "sources": [
+            "https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068254&menuNo=200690"
+          ],
+          "article_ids": [
+            "0c6cf19aca75fddf"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "MACRO",
+          "sector": "채권시장",
+          "headline": "미국 지방채 수익률 20년 만에 최고…고액 자산가 유입",
+          "summary": "[제목만 확인] 미국 지방채 수익률 20년 만에 최고…고액 자산가 유입",
+          "market_note": "채권 수익률 상승은 채권 가격과 자금 배분에 영향을 줄 수 있으며, 금리 전망에도 반영될 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/202612309880i"
+          ],
+          "article_ids": [
+            "72784fcfddd5ccb9"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "MACRO",
+          "sector": "주식시장",
+          "headline": "‘구천피’가 사라진 2026년 증시…개인 투자자 희비 교차",
+          "summary": "[제목만 확인] ‘구천피’가 사라진 2026년 증시…개인 투자자 희비 교차",
+          "market_note": "주식시장 변동성은 투자심리와 자금 흐름에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026122990726"
+          ],
+          "article_ids": [
+            "8ee710e381b54570"
+          ],
+          "watch_hits": []
+        },
+        {
+          "category": "UNLISTED",
+          "sector": "인공지능",
+          "headline": "딥시크 연구원, 인간의 AI 교육이 걸림돌이 될 수 있다고 경고",
+          "summary": "[제목만 확인] 딥시크 연구원, 인간의 AI 교육이 걸림돌이 될 수 있다고 경고",
+          "market_note": "AI 개발 방식에 대한 논의는 관련 기업의 사업 기대와 투자심리에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026122995367"
+          ],
+          "article_ids": [
+            "2b8a98452cc0730e"
+          ],
+          "watch_hits": [
+            "AI"
+          ]
+        },
+        {
+          "category": "UNLISTED",
+          "sector": "바이오·제약",
+          "headline": "전태연, 2031년까지 피하주사 전환 기술 적용 의약품 11개 제시",
+          "summary": "[제목만 확인] 전태연, 2031년까지 피하주사 전환 기술 적용 의약품 11개 제시",
+          "market_note": "피하주사 전환 기술과 적용 계획은 관련 바이오·제약 사업 기대에 영향을 줄 수 있다.",
+          "evidence": "SINGLE",
+          "sources": [
+            "https://www.hankyung.com/article/2026122991921"
+          ],
+          "article_ids": [
+            "448df8469a95d459"
+          ],
+          "watch_hits": []
+        }
+      ],
+      "collected": 435,
+      "dropped": {
+        "중복 URL": 1,
+        "기간 밖": 248,
+        "광고성": 2,
+        "후보 한도 초과": 124,
+        "LLM 제외: 금융 무관": 21,
+        "LLM 제외: 사실 아님": 1,
+        "LLM 제외: 의견": 4,
+        "분류별 한도 초과": 16
+      },
+      "source_errors": []
+    },
+    "plan": [
+      {
+        "order": 1,
+        "tool": "sheets",
+        "target": "Google Sheets <SHEET_ID> / 탭 ledger",
+        "action": "원장에 브리핑 18건 기록"
+      },
+      {
+        "order": 2,
+        "tool": "notion",
+        "target": "Notion 상위 페이지 <NOTION_ID>",
+        "action": "보고서 페이지 1개 생성"
+      },
+      {
+        "order": 3,
+        "tool": "slack",
+        "target": "Slack 채널 <SLACK_CHANNEL_ID>",
+        "action": "채널에 요약 메시지 1건 게시"
+      }
+    ],
+    "risks": [
+      "Slack 게시는 삭제해도 이미 읽은 사람에게는 되돌릴 수 없어 마지막에 실행합니다.",
+      "요약은 LLM이 작성했으므로 원문 링크를 확인하세요. 매매 추천이 아닙니다.",
+      "매체 1곳만 확인된 항목이 14건 있습니다."
+    ],
+    "approval": {
+      "action": "APPROVE",
+      "approver_id": "student",
+      "comment": ""
+    },
+    "completed": [
+      "sheets",
+      "notion",
+      "slack"
+    ],
+    "refs": {
+      "sheets": {
+        "id": "run-30f509aa011042f8",
+        "url": "<SHEET_ID>"
+      },
+      "notion": {
+        "id": "446d5ad3-a00f-818c-a3ff-cc9c80830188",
+        "url": "<NOTION_PAGE_URL>"
+      },
+      "slack": {
+        "id": "1798590870.054659",
+        "url": ""
+      }
+    },
+    "errors": [],
+    "retries": {
+      "sheets": 0,
+      "notion": 0,
+      "slack": 0
+    },
+    "compensation": [],
+    "manual": null,
+    "created_at": "2026-12-30T09:22:00+09:00"
+  },
+  "duplicate_checks": [
+    {
+      "case": "T5-a same approval again",
+      "http": 200,
+      "run_id": "run-30f509aa011042f8",
+      "status": "SUCCEEDED",
+      "duplicate": true
+    },
+    {
+      "case": "T5-a opposite decision",
+      "http": 409,
+      "detail": "이미 APPROVE로 처리된 실행입니다."
+    },
+    {
+      "case": "T4 same day event again",
+      "http": 200,
+      "run_id": "run-30f509aa011042f8",
+      "status": "SUCCEEDED",
+      "duplicate": true
+    }
+  ]
+}
