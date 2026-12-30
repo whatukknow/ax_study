@@ -4,7 +4,7 @@
 
 | 구성 | 파일 | 역할 |
 |---|---|---|
-| API·승인 화면 | `src/briefing/app.py`, `flow/review_page.py` | 실행 시작, 조회, 승인·거절, 승인자 확인 |
+| API·승인 화면 | `src/briefing/app.py`, `flow/review_page.py`, `flow/review/` | 실행 시작, 조회, 승인·거절, 승인자 확인 |
 | 실행 관리 | `flow/service.py` | 중복 처리, 승인 재개, 재시작 복구, 예약 실행 |
 | 그래프 | `flow/graph.py` | 노드, 분기, 재시도, 보상 |
 | 저장소 | `flow/store.py` | SQLite `data/briefing.db` (실행, 승인, 쓰기 표시) |
@@ -135,6 +135,7 @@ flowchart LR
 | `POST /v1/runs` | 토큰 | 실행 시작 또는 기존 실행 반환. 본문 `{"slot": "..."}`(선택) |
 | `GET /v1/runs/{run_id}` | 토큰 | 상태 조회 |
 | `POST /v1/runs/{run_id}/approval` | 토큰 | 본문 `{"action": "APPROVE" 또는 "REJECT", "comment": "..."}` |
+| `GET /v1/runs` | 토큰 | 최근 실행 30개 목록(읽기 전용) |
 | `GET /review` | 없음(화면만) | 승인 화면. 데이터 요청에는 토큰이 필요 |
 
 ## 8. 공통 호출 규칙

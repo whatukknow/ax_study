@@ -447,6 +447,12 @@ class ApiTest(Base):
             page = client.get("/review")
             self.assertNotIn("innerHTML", page.text)
             self.assertNotIn(TOKEN, page.text)
+            self.assertNotIn("__CSS__", page.text)
+            self.assertNotIn("__JS__", page.text)
+            self.assertEqual(client.get("/v1/runs").status_code, 401)
+            listed = client.get("/v1/runs", headers=good).json()
+            self.assertEqual(listed[0]["status"], "SUCCEEDED")
+            self.assertEqual(set(listed[0]), {"run_id", "event_key", "status", "created_at"})
 
     def test_bad_llm_fault_goes_through_real_collector(self):
         async def fetcher(url):

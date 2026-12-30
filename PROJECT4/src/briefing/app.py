@@ -167,6 +167,13 @@ async def create_run(request: Request, body: TriggerBody | None = None, _: str =
     return await request.app.state.service.start(slot=body.slot if body else "")
 
 
+@router.get("/v1/runs")
+async def list_runs(request: Request, _: str = Depends(require_token)):
+    """승인 화면의 목록용(읽기 전용). 최근 30개, 최신 순."""
+    rows = request.app.state.service.flow.store.all_runs()
+    return rows[::-1][:30]
+
+
 @router.get("/v1/runs/{run_id}")
 async def get_run(run_id: str, request: Request, _: str = Depends(require_token)):
     try:
